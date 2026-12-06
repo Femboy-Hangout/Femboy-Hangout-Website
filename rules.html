@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-preset="blossom" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Rules | Femboy Hangout</title>
+  <meta name="description" content="Community and game server rules for Femboy Hangout and FemboyMC.">
+  <link rel="icon" type="image/png" href="icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/legal.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('fh_color_mode');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-doc="rules">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="charms-layer" id="charms-layer" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="site-header" id="site-header"></header>
+    <main class="legal-container" id="legal-main"></main>
+    <footer class="site-footer" id="site-footer"></footer>
+  </div>
+
+  <script src="js/markdown.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/legal-renderer.js"></script>
+</body>
+</html>

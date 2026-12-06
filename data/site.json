@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Femboy Hangout — SFW Femboy & LGBTQ+ Community",
+    "description": "The official Femboy Hangout community hub. Join our strictly SFW, Femboy and Queer/LGBTQ+ friendly Discord, FemboyMC Minecraft server, Femboy RBLX Roblox group, PayNow store, Ko-fi, and more.",
+    "favicon": "icon.png",
+    "ogImage": "icon.png"
+  },
+  "brand": {
+    "name": "Femboy Hangout",
+    "tagline": "Strictly SFW · Femboy & LGBTQ+ Friendly",
+    "logo": "icon.png",
+    "discordUrl": "https://discord.gg/femboyhangout",
+    "discordLabel": "Join Discord"
+  },
+  "theme": {
+    "preset": "blossom",
+    "defaultMode": "light",
+    "allowModeToggle": true,
+    "customPrimary": "",
+    "customSecondary": "",
+    "floatingCharms": true
+  },
+  "navigation": {
+    "autoFromSections": true,
+    "extraLinks": [
+      { "label": "Rules", "href": "rules.html" }
+    ]
+  },
+  "footer": {
+    "message": "Enjoy yourselves and have fun :)",
+    "subtext": "Femboy Hangout is a volunteer-run, strictly SFW community.",
+    "links": [
+      { "label": "Rules", "href": "rules.html" },
+      { "label": "FemboyMC Terms", "href": "tos.html" },
+      { "label": "Privacy Policy", "href": "privacy.html" }
+    ],
+    "showAdminLink": true
+  },
+  "sections": [
+    {
+      "id": "home",
+      "type": "hero",
+      "visible": true,
+      "navLabel": "Home",
+      "headline": "Welcome to Femboy Hangout",
+      "subtitle": "Join a warm, welcoming space on the internet to make friends, play on FemboyMC & Femboy RBLX, and share good vibes.",
+      "missionLabel": "Our Mission",
+      "mission": "Our goal since founding has been to provide a strictly SFW, Femboy, and Queer/LGBTQ+ friendly community. We were tired of the oversexualization of our community and believe we are normal human beings, not fetishes.",
+      "image": "icon.png",
+      "showImage": true,
+      "primaryButton": {
+        "label": "Join Main Discord",
+        "url": "https://discord.gg/femboyhangout",
+        "icon": "fab fa-discord",
+        "style": "discord"
+      },
+      "secondaryButton": {
+        "label": "Explore Games & Store",
+        "url": "#games",
+        "icon": "fas fa-gamepad",
+        "style": "soft"
+      },
+      "highlights": [
+        "Strictly SFW",
+        "LGBTQ+ Friendly",
+        "Java & Bedrock SMP",
+        "Official Roblox Group"
+      ]
+    },
+    {
+      "id": "announcements",
+      "type": "announcements",
+      "visible": true,
+      "navLabel": "News",
+      "title": "Announcements & Events",
+      "subtitle": "Latest community updates, server news, and upcoming events.",
+      "items": [
+        {
+          "id": "ann-welcome-rebuild",
+          "kind": "announcement",
+          "pinned": true,
+          "tag": "Website",
+          "date": "Latest",
+          "title": "Welcome to the new Femboy Hangout hub",
+          "summary": "We rebuilt the website so it's easier to keep up to date with FemboyMC, our Roblox group, our PayNow store, Ko-fi, community events, and team.",
+          "linkLabel": "Join the Discord",
+          "linkUrl": "https://discord.gg/femboyhangout"
+        },
+        {
+          "id": "ann-mc-smp",
+          "kind": "update",
+          "pinned": false,
+          "tag": "FemboyMC",
+          "date": "Java & Bedrock",
+          "title": "FemboyMC Cross-Play SMP is online",
+          "summary": "Play together on FemboyMC.net from PC, mobile, or console (Bedrock port 19132) with land claims, MINEKEA shop, custom enchants, dungeons, and optional voice chat.",
+          "linkLabel": "View Server Info",
+          "linkUrl": "#games"
+        },
+        {
+          "id": "ann-rblx",
+          "kind": "event",
+          "pinned": false,
+          "tag": "Femboy RBLX",
+          "date": "Group Open",
+          "title": "Join our official Femboy RBLX group",
+          "summary": "Join our Roblox community group to hang out, catch playtests, and be the first to jump into upcoming Femboy RBLX games and group items.",
+          "linkLabel": "Join Roblox Group",
+          "linkUrl": "https://www.roblox.com/share/g/365832251"
+        }
+      ]
+    },
+    {
+      "id": "games",
+      "type": "games",
+      "visible": true,
+      "navLabel": "Games",
+      "title": "Games & Servers",
+      "subtitle": "Play with the community on FemboyMC and our official Roblox group.",
+      "games": [
+        {
+          "id": "game-femboymc",
+          "name": "FemboyMC",
+          "platform": "minecraft",
+          "status": "online",
+          "statusLabel": "Online",
+          "description": "A cozy, community-driven Java & Bedrock Cross-Play SMP hosted in the EU with zero mods required to join.",
+          "bannerImage": "",
+          "addresses": [
+            {
+              "label": "Java Edition",
+              "address": "FemboyMC.net",
+              "port": "",
+              "version": "Cross-Play"
+            },
+            {
+              "label": "Bedrock Edition",
+              "address": "FemboyMC.net",
+              "port": "19132",
+              "version": "Mobile & Console"
+            }
+          ],
+          "modes": [
+            {
+              "name": "Classic SMP",
+              "description": "Relaxed survival with grief-free /land claims, MINEKEA in-game shop, custom enchants, dungeons, quests, and optional Simple Voice Chat.",
+              "icon": "fas fa-tree"
+            }
+          ],
+          "links": [
+            { "label": "PayNow Store", "url": "https://femboy-mc.paynow.store/", "style": "primary" },
+            { "label": "MC Rules", "url": "rules.html#minecraft", "style": "soft" },
+            { "label": "Terms of Service", "url": "tos.html", "style": "link" },
+            { "label": "Privacy Policy", "url": "privacy.html", "style": "link" }
+          ]
+        },
+        {
+          "id": "game-femboyrblx",
+          "name": "Femboy RBLX",
+          "platform": "roblox",
+          "status": "open",
+          "statusLabel": "Group Open",
+          "description": "Our official Roblox group and game-dev hub! Join the group to hang out with community members and play our Roblox projects.",
+          "bannerImage": "",
+          "addresses": [],
+          "modes": [
+            {
+              "name": "Official Roblox Group & Upcoming Games",
+              "description": "We're building original SFW Roblox experiences and community hangouts. Join Femboy RBLX for release announcements, playtests, and group updates!",
+              "icon": "fas fa-gamepad"
+            }
+          ],
+          "links": [
+            {
+              "label": "Join Femboy RBLX Group",
+              "url": "https://www.roblox.com/share/g/365832251",
+              "style": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "type": "community",
+      "visible": true,
+      "navLabel": "Community",
+      "title": "Discord, Roblox & Projects",
+      "subtitle": "Everything we run to keep the community connected, safe, and fun.",
+      "items": [
+        {
+          "id": "comm-main-discord",
+          "category": "discord",
+          "badge": "Main Hub",
+          "icon": "fab fa-discord",
+          "name": "Femboy Hangout Discord",
+          "description": "Our main SFW hangout server for chatting, outfits, hobbies, gaming parties, support tickets, and community events.",
+          "ctaLabel": "Join Discord",
+          "url": "https://discord.gg/femboyhangout"
+        },
+        {
+          "id": "comm-roblox-group",
+          "category": "resource",
+          "badge": "Roblox",
+          "icon": "fas fa-gamepad",
+          "name": "Femboy RBLX Group",
+          "description": "Connect with other members on Roblox, join group game nights, and stay in the loop on our upcoming Roblox games.",
+          "ctaLabel": "Open Roblox Group",
+          "url": "https://www.roblox.com/share/g/365832251"
+        },
+        {
+          "id": "comm-bots-github",
+          "category": "bot",
+          "badge": "Open Source",
+          "icon": "fas fa-robot",
+          "name": "Custom Bots & MC Plugins",
+          "description": "We build custom Discord bots and Minecraft plugins (FemItems, FemMobs, FemQuests, and more) to power Femboy Hangout and FemboyMC.",
+          "ctaLabel": "View on GitHub",
+          "url": "https://github.com/Femboy-Hangout"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "type": "support_shop",
+      "visible": true,
+      "navLabel": "Store",
+      "title": "Store, Support & Perks",
+      "subtitle": "Femboy Hangout & FemboyMC will always remain free to play for everyone.",
+      "description": "Running our community, game servers, and future projects takes personal funds and volunteer time. You can support us directly on Ko-fi or pick up cosmetic perks through our PayNow store — every bit helps keep the lights on!",
+      "primaryButton": {
+        "label": "Visit PayNow Store",
+        "url": "https://femboy-mc.paynow.store/",
+        "icon": "fas fa-bag-shopping",
+        "style": "primary"
+      },
+      "secondaryButton": {
+        "label": "Support on Ko-fi",
+        "url": "https://ko-fi.com/femboyhangout",
+        "icon": "fas fa-mug-hot",
+        "style": "kofi"
+      },
+      "perks": [
+        {
+          "id": "perk-paynow",
+          "name": "FemboyMC Store (PayNow)",
+          "price": "Cosmetic Perks",
+          "badge": "Minecraft Store",
+          "description": "Support FemboyMC directly through our official PayNow store with optional, EULA-compliant cosmetic perks — zero pay-to-win.",
+          "features": [
+            "Optional cosmetic ranks & supporter goodies",
+            "Follows Mojang's Minecraft Usage Guidelines",
+            "Directly funds FemboyMC server hosting"
+          ],
+          "ctaLabel": "Open PayNow Store",
+          "url": "https://femboy-mc.paynow.store/"
+        },
+        {
+          "id": "perk-kofi",
+          "name": "Ko-fi Community Support",
+          "price": "Any amount",
+          "badge": "Donations",
+          "description": "Buy the team a coffee on Ko-fi to help cover community hosting, bots, domains, and upcoming projects.",
+          "features": [
+            "100% voluntary one-time or monthly support",
+            "Helps keep Femboy Hangout free for everyone",
+            "Huge gratitude from the entire staff team"
+          ],
+          "ctaLabel": "Support on Ko-fi",
+          "url": "https://ko-fi.com/femboyhangout"
+        }
+      ],
+      "merch": [
+        {
+          "id": "merch-placeholder",
+          "name": "Community Merch & Drops",
+          "price": "Coming Soon",
+          "status": "coming-soon",
+          "image": "",
+          "description": "Official Femboy Hangout merch drops and shop listings can be added here anytime in /admin.",
+          "ctaLabel": "Visit Ko-fi Page",
+          "url": "https://ko-fi.com/femboyhangout"
+        }
+      ]
+    },
+    {
+      "id": "staff",
+      "type": "staff",
+      "visible": true,
+      "navLabel": "Staff",
+      "title": "Meet the Team",
+      "subtitle": "The volunteers keeping Femboy Hangout safe, cozy, and running smoothly.",
+      "members": [
+        {
+          "id": "staff-leadership",
+          "name": "Leadership Team",
+          "role": "Founders & Owners",
+          "group": "Leadership",
+          "pronouns": "",
+          "bio": "Guiding Femboy Hangout's strictly SFW mission, long-term projects, and community safety. Edit this card or add individual staff members in /admin!",
+          "avatar": "icon.png",
+          "linkLabel": "Discord",
+          "linkUrl": "https://discord.gg/femboyhangout"
+        },
+        {
+          "id": "staff-mods",
+          "name": "Moderation Team",
+          "role": "Discord & Game Moderators",
+          "group": "Moderation",
+          "pronouns": "",
+          "bio": "Keeping chat welcoming, handling tickets and appeals fairly, and making sure everyone feels safe across Discord and FemboyMC.",
+          "avatar": "",
+          "linkLabel": "Apply to Join",
+          "linkUrl": "#applications"
+        },
+        {
+          "id": "staff-devs",
+          "name": "Builders & Developers",
+          "role": "Minecraft, Roblox & Web",
+          "group": "Developers",
+          "pronouns": "",
+          "bio": "Maintaining FemboyMC, crafting upcoming Roblox games, and building custom bots, plugins, and tools for the community.",
+          "avatar": "",
+          "linkLabel": "GitHub",
+          "linkUrl": "https://github.com/Femboy-Hangout"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "rules_legal",
+      "visible": true,
+      "navLabel": "Rules",
+      "title": "Rules & Policies",
+      "subtitle": "Clear, fair guidelines so everyone has a safe and fun experience.",
+      "cards": [
+        {
+          "id": "rule-discord",
+          "title": "Discord Rules",
+          "description": "Our main community guidelines for chatting, media, voice channels, and keeping things strictly SFW.",
+          "icon": "fab fa-discord",
+          "status": "live",
+          "buttonLabel": "Read Discord Rules",
+          "url": "https://docs.google.com/document/d/1lzv4d3QkGIBI4Q1wxxS_PH-BJ_ZlnaFeb00jZq4yfuE/edit?usp=sharing",
+          "external": true
+        },
+        {
+          "id": "rule-minecraft",
+          "title": "Minecraft Rules",
+          "description": "Fair play, building etiquette, and in-game guidelines for FemboyMC.",
+          "icon": "fas fa-cube",
+          "status": "live",
+          "buttonLabel": "Read MC Rules",
+          "url": "rules.html#minecraft",
+          "external": false
+        },
+        {
+          "id": "rule-tos",
+          "title": "FemboyMC Terms of Service",
+          "description": "Eligibility, account responsibility, donations, moderation, and server terms.",
+          "icon": "fas fa-scroll",
+          "status": "live",
+          "buttonLabel": "View Terms",
+          "url": "tos.html",
+          "external": false
+        },
+        {
+          "id": "rule-privacy",
+          "title": "FemboyMC Privacy Policy",
+          "description": "Exactly what data we collect to run the server, why we collect it, and your privacy rights.",
+          "icon": "fas fa-shield-alt",
+          "status": "live",
+          "buttonLabel": "View Privacy Policy",
+          "url": "privacy.html",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "applications",
+      "type": "applications",
+      "visible": true,
+      "navLabel": "Apps",
+      "title": "Applications & Appeals",
+      "subtitle": "Want to help run the community or request a second chance?",
+      "forms": [
+        {
+          "id": "app-staff",
+          "title": "Staff Application",
+          "description": "Passionate about keeping Femboy Hangout welcoming and safe? Apply to join our volunteer staff team!",
+          "icon": "fas fa-clipboard-list",
+          "status": "open",
+          "note": "Reviewed by leadership",
+          "buttonLabel": "Apply for Staff",
+          "url": "https://forms.gle/gAy7Upn9Jq6WaB7J7"
+        },
+        {
+          "id": "app-unban",
+          "title": "Unban Appeal",
+          "description": "Everyone makes mistakes. Submit an honest appeal if you'd like to rejoin the Discord or game servers.",
+          "icon": "fas fa-undo",
+          "status": "open",
+          "note": "Reviewed by staff",
+          "buttonLabel": "Submit Appeal",
+          "url": "https://forms.gle/5DWfWJngDnehVkHt5"
+        }
+      ]
+    },
+    {
+      "id": "socials",
+      "type": "socials",
+      "visible": true,
+      "navLabel": "Socials",
+      "title": "Follow Our Socials",
+      "subtitle": "Stay up to date with community highlights, announcements, and cute posts.",
+      "links": [
+        {
+          "id": "soc-twitter",
+          "platform": "twitter",
+          "label": "Twitter / X",
+          "handle": "@Femboy_hangout",
+          "url": "https://x.com/Femboy_hangout"
+        },
+        {
+          "id": "soc-tiktok",
+          "platform": "tiktok",
+          "label": "TikTok",
+          "handle": "@femboyhangoutsfw",
+          "url": "https://www.tiktok.com/@femboyhangoutsfw"
+        },
+        {
+          "id": "soc-youtube",
+          "platform": "youtube",
+          "label": "YouTube",
+          "handle": "@FemboyHangoutsfw",
+          "url": "https://www.youtube.com/@FemboyHangoutsfw"
+        },
+        {
+          "id": "soc-bluesky",
+          "platform": "bluesky",
+          "label": "Bluesky",
+          "handle": "@femboyhangout.bsky.social",
+          "url": "https://bsky.app/profile/femboyhangout.bsky.social"
+        }
+      ]
+    }
+  ]
+}

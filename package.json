@@ -1,7 +1,11 @@
 {
   "name": "femboyhangoutwebsite",
-  "version": "1.0.0",
-  "description": "",
+  "version": "2.0.0",
+  "description": "Official Femboy Hangout Website with built-in visual GitHub-backed Studio editor",
   "main": "index.html",
-  "private": false
+  "private": false,
+  "scripts": {
+    "preview": "python3 -m http.server 8787",
+    "dev": "npx wrangler dev"
+  }
 }

@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "documents": {
+    "tos": {
+      "slug": "tos",
+      "brand": "FemboyMC",
+      "icon": "fas fa-cube",
+      "title": "Terms of Service",
+      "metaDescription": "Terms of Service for the FemboyMC Minecraft server network, run by Femboy Hangout.",
+      "lastUpdated": "November 11, 2026",
+      "summaryLabel": "The short version:",
+      "summary": "FemboyMC is a free, strictly SFW Minecraft server run by the Femboy Hangout community. Be kind, don't cheat, follow the rules, and remember that staff can remove anyone who makes the server unsafe or unfun for others. The full terms below are what actually apply.",
+      "ctaLabel": "Open a ticket on Discord",
+      "ctaUrl": "https://discord.gg/femboyhangout",
+      "sections": [
+        {
+          "id": "acceptance",
+          "heading": "1. Accepting these terms",
+          "body": "These Terms of Service (\"Terms\") apply to the FemboyMC Minecraft server network, including all of its gamemodes (such as Classic SMP), its connected Discord channels, and any related services (together, \"FemboyMC\" or the \"Server\").\n\nBy joining the Server you agree to these Terms, our [Privacy Policy](privacy.html), and the FemboyMC server rules. If you don't agree, please don't join."
+        },
+        {
+          "id": "about",
+          "heading": "2. Who we are",
+          "body": "FemboyMC is run by volunteers from the [Femboy Hangout](index.html) community (\"we\", \"us\", \"staff\"). It is a hobby project, not a company. Our goal is a strictly SFW, Femboy, and Queer/LGBTQ+ friendly place to play."
+        },
+        {
+          "id": "eligibility",
+          "heading": "3. Who can play",
+          "body": "- You must be at least **13 years old** to play on FemboyMC. If you're under the age of digital consent where you live, you need a parent or guardian's permission.\n- You must own a legitimate copy of Minecraft and follow the [Minecraft EULA](https://www.minecraft.net/en-us/eula).\n- You can't play if you've been banned from FemboyMC or the Femboy Hangout Discord, unless your appeal was accepted."
+        },
+        {
+          "id": "account",
+          "heading": "4. Your account",
+          "body": "- You are responsible for everything done on your Minecraft account while it is on the Server.\n- Don't share, sell, or trade accounts, and don't use someone else's account.\n- Punishments apply to the person, not just the account. Using a different account to get around a ban (\"ban evasion\") will lead to all of your accounts being banned."
+        },
+        {
+          "id": "conduct",
+          "heading": "5. Community conduct",
+          "body": "FemboyMC is strictly SFW. While on the Server you agree not to:\n\n- Post, build, name, or say anything sexual, NSFW, or suggestive. This includes skins, signs, books, item names, map art, and builds.\n- Harass, bully, threaten, or target anyone, including for their identity, gender, sexuality, race, religion, or disability.\n- Fetishize or sexualize other players or the femboy and LGBTQ+ community.\n- Share anyone's personal information (doxxing), including your own if it puts you at risk.\n- Spam, advertise other servers or services, or post scam or malicious links.\n- Impersonate staff, other players, or real people.\n- Break any law that applies to you or to us.\n\nThe full in-game rules may add more detail. Where the rules and these Terms overlap, follow whichever is stricter."
+        },
+        {
+          "id": "fairplay",
+          "heading": "6. Fair play",
+          "body": "Keep things fair for everyone. You may not:\n\n- Use hacked clients, cheats, macros, auto-clickers, or mods that give an unfair advantage (for example X-ray, kill aura, fly, or auto-mine).\n- Exploit bugs, glitches, or duplication methods. If you find one, report it to staff. Responsible reports may be rewarded.\n- Grief, steal, or raid other players' builds or items where it isn't allowed by the gamemode's rules.\n- Attack, overload, or try to crash the Server, or try to get access to systems or accounts you shouldn't have.\n- Trade in-game items or currency for real money or for items on other servers.\n\nClient-side mods that don't give an advantage (like performance mods, minimaps without cave or entity radar, and shaders) are generally fine. Ask staff if you're unsure."
+        },
+        {
+          "id": "content",
+          "heading": "7. Your builds and content",
+          "body": "You keep ownership of anything creative you make on the Server. By building or posting on FemboyMC, you give us a free, worldwide, non-exclusive permission to store, display, and share that content in connection with FemboyMC and Femboy Hangout. For example, we might feature a build in a screenshot, trailer, or social media post, or keep it in a world download or archive.\n\nWe can remove or change any content that breaks these Terms or the rules, or as part of normal server maintenance such as map resets."
+        },
+        {
+          "id": "virtual",
+          "heading": "8. In-game items and currency",
+          "body": "In-game items, ranks, balances, plots, and other progress have no real-world value and are not your property. They're part of the game and you get to use them while you play. We may change, rebalance, reset, or remove them at any time, for example during a season reset, an economy rebalance, or a rollback after an exploit."
+        },
+        {
+          "id": "donations",
+          "heading": "9. Donations and purchases",
+          "body": "FemboyMC is free to play and will stay that way. If we accept donations (for example through [Ko-fi](https://ko-fi.com/femboyhangout)) or offer optional perks:\n\n- Any perks will follow Mojang's [Minecraft Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines). Perks will be cosmetic or otherwise not affect gameplay fairness.\n- Donations are voluntary and support the costs of running the community. They are generally **non-refundable**, except where the law requires a refund.\n- A donation or perk doesn't put you above the rules. If you're banned, you lose access to perks and aren't owed a refund.\n- Payments are handled by third parties such as Ko-fi and are also covered by their terms.\n- Opening a chargeback or payment dispute instead of contacting us may lead to your perks being removed."
+        },
+        {
+          "id": "moderation",
+          "heading": "10. Moderation and bans",
+          "body": "Staff can warn, mute, kick, jail, temporarily ban, or permanently ban players, and can roll back or remove items, builds, or progress, when it's needed to keep the Server safe and fair. We try to be consistent and proportionate, but we may act without warning for serious issues.\n\nPunishments on FemboyMC may also apply in the Femboy Hangout Discord, and the other way around.\n\nIf you think a punishment was a mistake, you can submit an [unban appeal](https://forms.gle/5DWfWJngDnehVkHt5). Please be honest and respectful. Appeals are reviewed by staff and the decision is final."
+        },
+        {
+          "id": "availability",
+          "heading": "11. Server availability",
+          "body": "We run FemboyMC as volunteers and can't promise it will always be online, bug-free, or keep your data forever. We may change, pause, reset, or shut down the Server or any gamemode at any time. We'll try to give notice of major changes in the Discord when we can."
+        },
+        {
+          "id": "mojang",
+          "heading": "12. Not affiliated with Mojang",
+          "body": "FemboyMC is **not an official Minecraft product** and is not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Mojang AB."
+        },
+        {
+          "id": "liability",
+          "heading": "13. Disclaimers and liability",
+          "body": "The Server is provided \"as is\" and \"as available\", without warranties of any kind. To the fullest extent allowed by law, FemboyMC, Femboy Hangout, and its staff are not liable for any indirect or consequential loss, or for lost items, progress, or data, arising from your use of the Server.\n\nWe aren't responsible for what other players say or do, although we'll act on reports. Nothing in these Terms limits any rights you have under consumer protection laws that can't be waived."
+        },
+        {
+          "id": "changes",
+          "heading": "14. Changes to these terms",
+          "body": "We may update these Terms from time to time. When we do, we'll change the \"Last updated\" date above and announce significant changes in the Discord. If you keep playing after a change, you accept the updated Terms."
+        },
+        {
+          "id": "contact",
+          "heading": "15. Contact us",
+          "body": "Questions about these Terms? The best way to reach us is to open a ticket in the Femboy Hangout Discord."
+        }
+      ]
+    },
+    "privacy": {
+      "slug": "privacy",
+      "brand": "FemboyMC",
+      "icon": "fas fa-shield-alt",
+      "title": "Privacy Policy",
+      "metaDescription": "Privacy Policy for the FemboyMC Minecraft server network, run by Femboy Hangout.",
+      "lastUpdated": "November 11, 2026",
+      "summaryLabel": "The short version:",
+      "summary": "We collect only what we need to run the server, keep it safe, and stop cheaters: mostly your Minecraft username, UUID, IP address, chat, and gameplay data. We never sell your data and we don't use it for advertising.",
+      "ctaLabel": "Open a ticket on Discord",
+      "ctaUrl": "https://discord.gg/femboyhangout",
+      "sections": [
+        {
+          "id": "scope",
+          "heading": "1. What this policy covers",
+          "body": "This Privacy Policy explains how FemboyMC (\"we\", \"us\"), the Minecraft server network run by the [Femboy Hangout](index.html) community, collects and uses information when you play on our servers, use our related Discord features, or visit this website.\n\nIt should be read together with our [Terms of Service](tos.html)."
+        },
+        {
+          "id": "collect",
+          "heading": "2. What we collect",
+          "body": "### Collected automatically when you join\n\n| Data | Why |\n| --- | --- |\n| Minecraft username and UUID | To identify your account, save your progress, and apply ranks or punishments. |\n| IP address | To connect you to the server, detect alt accounts and ban evasion, and protect against attacks. |\n| Chat messages, private messages, and commands | To moderate the server and investigate reports. |\n| Gameplay data (inventories, builds, block changes, balances, ranks, stats, locations) | To run the gamemodes, roll back griefing, and investigate cheating or exploits. |\n| Connection info (join and leave times, playtime, Minecraft version, client brand) | For server stats, troubleshooting, and anti-cheat. |\n| Skin and cape | Shown to other players by Minecraft itself, and checked for SFW compliance. |\n\n### Information you give us\n\n- **Reports, tickets, and appeals:** whatever you include, such as your Discord username and any screenshots or details.\n- **Discord account linking** (if offered): your Discord user ID and username, linked to your Minecraft account.\n- **Donations:** if you donate through Ko-fi, Ko-fi tells us your display name, the amount, any message you add, and possibly your email address. We never see your card or bank details.\n\nWe don't ask for or want sensitive information like your real name, address, or identity details. Please don't share them in-game."
+        },
+        {
+          "id": "use",
+          "heading": "3. How we use it",
+          "body": "- To run the Server and save your progress.\n- To enforce our [Terms of Service](tos.html) and rules, including investigating reports, catching cheaters, and stopping ban evasion.\n- To protect the Server and players from attacks, abuse, and fraud.\n- To give donation perks and keep basic donation records.\n- To understand how the Server is used (for example, peak player counts) so we can improve it.\n- To respond to you when you contact us.\n\nWe **don't sell** your data, we **don't use it for advertising**, and we don't build profiles about you beyond what's needed for moderation."
+        },
+        {
+          "id": "legal-basis",
+          "heading": "4. Legal basis (EU/UK players)",
+          "body": "If you're in the EU, EEA, or UK, we rely on these legal bases under the GDPR:\n\n- **Contract:** to provide the Server you've chosen to join.\n- **Legitimate interests:** to keep the Server safe, moderate it, prevent cheating, and improve it.\n- **Legal obligation:** where we need to keep or share data to comply with the law.\n- **Consent:** for optional features like Discord linking. You can withdraw consent at any time."
+        },
+        {
+          "id": "sharing",
+          "heading": "5. Who we share it with",
+          "body": "Only FemboyMC staff who need the data to do their job can access it. We only share data with:\n\n- **Service providers** that help us run things, such as our server host, Cloudflare (website hosting and DDoS protection), Discord, and Ko-fi. They only process data as needed to provide their service.\n- **Mojang/Microsoft**, who handle Minecraft login and authentication under their own privacy policy.\n- **Other players** see what any Minecraft server shows publicly, like your username, skin, public chat, and builds.\n- **Authorities**, if the law requires it, or if we believe it's needed to protect someone's safety.\n\nSome of these providers may store data outside your country. Where that happens, we rely on their standard safeguards for international transfers."
+        },
+        {
+          "id": "retention",
+          "heading": "6. How long we keep it",
+          "body": "- **Gameplay data and progress:** for as long as the relevant world or gamemode exists, or until you ask us to delete it.\n- **Chat and command logs:** usually around 90 days, unless they're needed for an open report or punishment.\n- **IP addresses and connection logs:** usually around 90 days. For banned players, we keep them for as long as the ban lasts to prevent ban evasion.\n- **Punishment records:** for as long as they're relevant to moderation.\n- **Donation records:** for as long as needed for our records and any legal requirements."
+        },
+        {
+          "id": "security",
+          "heading": "7. Keeping it safe",
+          "body": "We limit access to staff who need it, use access controls on our servers and tools, and keep software up to date. No system is perfectly secure, but if a breach affects your data we'll let you know when the law requires it."
+        },
+        {
+          "id": "rights",
+          "heading": "8. Your rights",
+          "body": "Depending on where you live (for example under the GDPR or the California CCPA), you may have the right to:\n\n- Ask for a copy of the data we hold about you.\n- Ask us to correct data that is wrong.\n- Ask us to delete your data.\n- Object to or limit how we use your data.\n- Withdraw consent for optional features.\n- Complain to your local data protection authority.\n\nTo make a request, open a ticket in the Discord (see [Contact us](#contact)). We may need to confirm you own the Minecraft account first, for example by asking you to join the server or run a command. We'll reply within 30 days.\n\nNote that we may keep some data after a deletion request where we need it to enforce an active ban or meet a legal obligation."
+        },
+        {
+          "id": "children",
+          "heading": "9. Children",
+          "body": "FemboyMC is not meant for children under 13, and we don't knowingly collect data from them. If you believe a child under 13 is playing, contact us and we'll remove their data."
+        },
+        {
+          "id": "website",
+          "heading": "10. This website",
+          "body": "This website doesn't use analytics, tracking cookies, or advertising. It's hosted on Cloudflare, which processes basic technical data (like your IP address) to deliver the page and protect it from attacks. The site loads fonts and icons from Google Fonts and cdnjs, which may also see your IP address when your browser requests those files."
+        },
+        {
+          "id": "changes",
+          "heading": "11. Changes to this policy",
+          "body": "We may update this policy from time to time. When we do, we'll change the \"Last updated\" date above and announce significant changes in the Discord."
+        },
+        {
+          "id": "contact",
+          "heading": "12. Contact us",
+          "body": "Questions or privacy requests? Open a ticket in the Femboy Hangout Discord and a staff member will help you."
+        }
+      ]
+    },
+    "rules": {
+      "slug": "rules",
+      "brand": "Femboy Hangout",
+      "icon": "fas fa-book-open",
+      "title": "Community Rules",
+      "metaDescription": "Community and game server rules for Femboy Hangout and FemboyMC.",
+      "lastUpdated": "December 6, 2026",
+      "summaryLabel": "Core Principle:",
+      "summary": "Femboy Hangout is a strictly SFW, welcoming, and LGBTQ+ friendly space. Treat everyone with kindness, respect boundaries, play fair, and never sexualize or harass community members.",
+      "ctaLabel": "Read Full Discord Rules Doc",
+      "ctaUrl": "https://docs.google.com/document/d/1lzv4d3QkGIBI4Q1wxxS_PH-BJ_ZlnaFeb00jZq4yfuE/edit?usp=sharing",
+      "sections": [
+        {
+          "id": "discord",
+          "heading": "1. Discord Community Rules",
+          "body": "Our full Discord guidelines are maintained in our [official Discord Rules document](https://docs.google.com/document/d/1lzv4d3QkGIBI4Q1wxxS_PH-BJ_ZlnaFeb00jZq4yfuE/edit?usp=sharing), and you can also expand or maintain them directly here in the site editor:\n\n- **Strictly SFW everywhere:** No NSFW, suggestive, or fetishizing content, profiles, or discussions.\n- **Respect everyone:** Zero tolerance for hate speech, harassment, slurs, bullying, or discrimination.\n- **Keep personal info private:** Never share someone else's personal information (doxxing), and be mindful of your own safety.\n- **Follow Discord's ToS:** You must be at least 13 years old and follow Discord's Community Guidelines.\n- **Listen to staff:** Staff decisions exist to keep everyone safe. If you disagree, open a ticket respectfully."
+        },
+        {
+          "id": "minecraft",
+          "heading": "2. FemboyMC Server Rules",
+          "body": "All general community rules and the [FemboyMC Terms of Service](tos.html) apply on FemboyMC (`FemboyMC.net`).\n\n- **No griefing or stealing:** Respect other players' builds, chests, pets, and claimed areas in Classic SMP.\n- **No cheats or unfair mods:** No X-ray, fly hacks, kill aura, auto-clickers, macros, or dupe exploits. Performance mods and shaders are welcome.\n- **Keep builds & skins SFW:** Skins, capes, signs, renamed items, books, and builds must be strictly SFW.\n- **No lag machines or server disruption:** Avoid intentional lag farms or anything that hurts server performance.\n- **Report bugs:** If you discover a bug or exploit, report it via a ticket in Discord instead of abusing it."
+        },
+        {
+          "id": "appeals",
+          "heading": "3. Enforcement & Appeals",
+          "body": "Serious violations may result in an immediate ban across both Discord and game servers. If you believe a punishment was unfair or you'd like to ask for a second chance, you can submit an [Unban Appeal](https://forms.gle/5DWfWJngDnehVkHt5)."
+        }
+      ]
+    }
+  }
+}

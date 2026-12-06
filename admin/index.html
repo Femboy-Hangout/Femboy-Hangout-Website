@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Femboy Hangout Studio — Visual Website Editor</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="../icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="studio-app">
+    <!-- Top Studio Bar -->
+    <header class="studio-topbar">
+      <div class="topbar-left">
+        <a href="../index.html" class="studio-brand" title="Open live website">
+          <img src="../icon.png" alt="">
+          <span>Femboy Hangout</span>
+          <span class="studio-pill-badge">Studio</span>
+        </a>
+
+        <div class="seg-group" role="tablist" aria-label="Select page to edit">
+          <button type="button" class="seg-btn active" data-page-tab="home"><i class="fas fa-home" aria-hidden="true"></i> Home</button>
+          <button type="button" class="seg-btn" data-page-tab="rules"><i class="fas fa-book-open" aria-hidden="true"></i> Rules</button>
+          <button type="button" class="seg-btn" data-page-tab="tos"><i class="fas fa-scroll" aria-hidden="true"></i> Terms</button>
+          <button type="button" class="seg-btn" data-page-tab="privacy"><i class="fas fa-shield-alt" aria-hidden="true"></i> Privacy</button>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="seg-group viewport-seg" aria-label="Preview viewport width">
+          <button type="button" class="seg-btn active" data-viewport="desktop" title="Desktop preview"><i class="fas fa-desktop" aria-hidden="true"></i></button>
+          <button type="button" class="seg-btn" data-viewport="tablet" title="Tablet preview"><i class="fas fa-tablet-alt" aria-hidden="true"></i></button>
+          <button type="button" class="seg-btn" data-viewport="mobile" title="Mobile preview"><i class="fas fa-mobile-alt" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="seg-group" aria-label="Preview color theme">
+          <button type="button" class="seg-btn active" data-preview-mode="light" title="Preview Light Mode"><i class="fas fa-sun" aria-hidden="true"></i></button>
+          <button type="button" class="seg-btn" data-preview-mode="dark" title="Preview Dark Mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="st-btn st-btn-icon" id="undo-btn" title="Undo (Ctrl+Z)" disabled><i class="fas fa-undo" aria-hidden="true"></i></button>
+        <button type="button" class="st-btn st-btn-icon" id="redo-btn" title="Redo (Ctrl+Shift+Z)" disabled><i class="fas fa-redo" aria-hidden="true"></i></button>
+
+        <span class="dirty-pill" id="dirty-indicator">
+          <span class="dirty-dot"></span>
+          <span id="dirty-text">Saved</span>
+        </span>
+
+        <button type="button" class="st-btn st-btn-icon" id="help-guide-btn" title="Admin Editing Guide" aria-label="Open Admin Editing Guide"><i class="fas fa-circle-question" aria-hidden="true"></i></button>
+
+        <div class="dropdown-wrap">
+          <button type="button" class="st-btn st-btn-icon" id="more-menu-btn" title="More actions" aria-haspopup="true" aria-expanded="false">
+            <i class="fas fa-ellipsis-h" aria-hidden="true"></i>
+          </button>
+          <div class="dropdown-menu" id="more-menu" role="menu">
+            <button type="button" class="dropdown-item" id="act-open-guide"><i class="fas fa-circle-question" aria-hidden="true"></i> Admin Editing Guide</button>
+            <button type="button" class="dropdown-item" id="act-pull-github"><i class="fas fa-cloud-arrow-down" aria-hidden="true"></i> Pull Latest from GitHub</button>
+            <button type="button" class="dropdown-item" id="act-export-json"><i class="fas fa-file-export" aria-hidden="true"></i> Export JSON Backup</button>
+            <button type="button" class="dropdown-item" id="act-import-json"><i class="fas fa-file-import" aria-hidden="true"></i> Import JSON Backup</button>
+            <a href="../index.html" target="_blank" rel="noopener" class="dropdown-item"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Open Live Site</a>
+            <div class="dropdown-sep"></div>
+            <button type="button" class="dropdown-item danger" id="act-reset-draft"><i class="fas fa-rotate-left" aria-hidden="true"></i> Discard Local Draft</button>
+          </div>
+        </div>
+
+        <button type="button" class="st-btn gh-status-btn" id="connect-gh-btn">
+          <i class="fab fa-github" aria-hidden="true"></i>
+          <span id="gh-btn-label">Connect GitHub</span>
+        </button>
+
+        <button type="button" class="st-btn st-btn-primary" id="publish-btn">
+          <i class="fas fa-rocket" aria-hidden="true"></i>
+          <span>Publish</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <div class="studio-workspace">
+      <!-- Left Editor Panel -->
+      <aside class="studio-sidebar" aria-label="Site editor controls">
+        <div class="sidebar-tabs" id="home-sidebar-tabs">
+          <button type="button" class="sidebar-tab active" data-side-tab="sections"><i class="fas fa-layer-group" aria-hidden="true"></i> Sections</button>
+          <button type="button" class="sidebar-tab" data-side-tab="theme"><i class="fas fa-palette" aria-hidden="true"></i> Theme &amp; Brand</button>
+          <button type="button" class="sidebar-tab" data-side-tab="media"><i class="fas fa-images" aria-hidden="true"></i> Media</button>
+        </div>
+
+        <div class="sidebar-scroll" id="sidebar-content">
+          <p class="panel-help">Loading studio...</p>
+        </div>
+      </aside>
+
+      <!-- Right Live Preview -->
+      <section class="studio-preview-pane" aria-label="Live website preview">
+        <div class="preview-subbar">
+          <div style="display:flex;align-items:center;gap:0.6rem">
+            <span class="preview-url-pill" id="preview-url-pill">/index.html</span>
+            <span id="preview-tip">Click any section in the preview to jump straight to editing it.</span>
+          </div>
+          <div class="seg-group" id="click-mode-seg">
+            <button type="button" class="seg-btn active" data-click-mode="edit" title="Click sections to select them for editing"><i class="fas fa-mouse-pointer" aria-hidden="true"></i> Select</button>
+            <button type="button" class="seg-btn" data-click-mode="browse" title="Test links, filters, and copy buttons interactively"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Browse</button>
+          </div>
+        </div>
+        <div class="preview-stage">
+          <div class="preview-frame-wrap viewport-desktop" id="preview-frame-wrap">
+            <iframe id="preview-iframe" src="../index.html?preview=1" title="Live website preview"></iframe>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="hidden-import-input" accept="application/json" style="display:none">
+  <input type="file" id="hidden-image-input" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" style="display:none">
+
+  <!-- Modal: Add Section -->
+  <div class="modal-backdrop" id="modal-add-section" role="dialog" aria-modal="true" aria-labelledby="modal-add-section-title">
+    <div class="modal-dialog wide">
+      <div class="modal-header">
+        <h2 id="modal-add-section-title">Add a New Section</h2>
+        <button type="button" class="mini-icon-btn" data-close-modal aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="panel-help" style="margin-bottom:0">Choose a block to add to your homepage. You can reorder, hide, or customize every detail anytime.</p>
+        <div class="section-picker-grid" id="section-picker-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Connect GitHub -->
+  <div class="modal-backdrop" id="modal-github" role="dialog" aria-modal="true" aria-labelledby="modal-github-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-github-title"><i class="fab fa-github" aria-hidden="true"></i> Connect GitHub Repository</h2>
+        <button type="button" class="mini-icon-btn" data-close-modal aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box">
+          <strong>How to get a safe repo-scoped token (takes ~30 seconds):</strong>
+          <ol>
+            <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="color:var(--st-accent);font-weight:700">GitHub Fine-Grained Token settings ↗</a>.</li>
+            <li>Under <strong>Repository access</strong>, pick <em>Only select repositories</em> and choose <code>Femboy-Hangout-Website</code>.</li>
+            <li>Under <strong>Repository permissions</strong>, set <code>Contents</code> to <strong>Read and write</strong> (and <code>Pull requests</code> to Read and write if you want PR mode).</li>
+            <li>Click <strong>Generate token</strong> and paste it below. Your token stays only in your browser.</li>
+          </ol>
+        </div>
+
+        <div id="gh-modal-alert"></div>
+
+        <div class="field-row ratio-2-1">
+          <div class="field">
+            <label for="gh-repo-input">Repository (owner/repo)</label>
+            <input type="text" id="gh-repo-input" class="st-input" value="Femboy-Hangout/Femboy-Hangout-Website">
+          </div>
+          <div class="field">
+            <label for="gh-branch-input">Branch</label>
+            <input type="text" id="gh-branch-input" class="st-input" value="main">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="gh-token-input">GitHub Personal Access Token</label>
+          <input type="password" id="gh-token-input" class="st-input" placeholder="github_pat_..." autocomplete="off">
+        </div>
+
+        <label class="toggle-row" style="cursor:pointer">
+          <span>Remember token on this browser</span>
+          <span class="switch">
+            <input type="checkbox" id="gh-remember-toggle" checked>
+            <span class="switch-slider"></span>
+          </span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="st-btn st-btn-danger" id="gh-disconnect-btn" style="margin-right:auto;display:none">Disconnect</button>
+        <button type="button" class="st-btn" data-close-modal>Cancel</button>
+        <button type="button" class="st-btn st-btn-primary" id="gh-verify-save-btn"><i class="fas fa-plug" aria-hidden="true"></i> Connect &amp; Verify</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Publish Changes -->
+  <div class="modal-backdrop" id="modal-publish" role="dialog" aria-modal="true" aria-labelledby="modal-publish-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-publish-title"><i class="fas fa-rocket" aria-hidden="true"></i> Publish to GitHub</h2>
+        <button type="button" class="mini-icon-btn" data-close-modal aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="publish-modal-alert"></div>
+
+        <div class="field">
+          <label>Files to be updated</label>
+          <ul class="changed-files-list" id="publish-files-list"></ul>
+        </div>
+
+        <div class="field">
+          <label for="publish-commit-msg">Commit message</label>
+          <input type="text" id="publish-commit-msg" class="st-input" value="Update website content via Studio">
+        </div>
+
+        <div class="field">
+          <label>Publish method</label>
+          <div class="seg-group" style="width:100%">
+            <button type="button" class="seg-btn active" data-publish-mode="direct" style="flex:1;justify-content:center"><i class="fas fa-bolt" aria-hidden="true"></i> Direct to branch (Live)</button>
+            <button type="button" class="seg-btn" data-publish-mode="pr" style="flex:1;justify-content:center"><i class="fas fa-code-pull-request" aria-hidden="true"></i> Open Pull Request</button>
+          </div>
+          <span class="field-hint" id="publish-mode-hint">Commits straight to <code>main</code> — Cloudflare automatically deploys within seconds.</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="st-btn" data-close-modal>Close</button>
+        <button type="button" class="st-btn st-btn-primary" id="confirm-publish-btn"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i> Publish Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Editing Guide -->
+  <div class="modal-backdrop" id="modal-help" role="dialog" aria-modal="true" aria-labelledby="modal-help-title">
+    <div class="modal-dialog wide">
+      <div class="modal-header">
+        <h2 id="modal-help-title"><i class="fas fa-circle-question" aria-hidden="true" style="color:var(--st-accent)"></i> Admin Editing Guide</h2>
+        <button type="button" class="mini-icon-btn" data-close-modal aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="panel-help" style="margin-bottom:0">Anyone on the team with repository access can update the Femboy Hangout website visually here—no HTML or code editing required.</p>
+
+        <div class="guide-steps">
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-step-num">1</span> Pick what you want to edit</div>
+            <ul>
+              <li>Use the top bar tabs (<strong>Home</strong>, <strong>Rules</strong>, <strong>Terms</strong>, <strong>Privacy</strong>) to switch pages.</li>
+              <li>On <strong>Home</strong>, click any section in the left sidebar—or click straight on a section in the live preview on the right—to edit its text, links, game IPs, store URLs, staff cards, or buttons.</li>
+              <li>Drag the grip handle (or use the up/down arrows) to reorder sections, click the <strong>eye icon</strong> to hide a section temporarily without deleting it, or click <strong>+ Add Section</strong> to create new blocks.</li>
+            </ul>
+          </div>
+
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-step-num">2</span> Test your changes live before publishing</div>
+            <ul>
+              <li>Every change updates the preview instantly—nothing goes live until you click <strong>Publish</strong>.</li>
+              <li>Use the top bar controls to preview <strong>Desktop / Tablet / Mobile</strong> widths and <strong>Light / Dark</strong> modes.</li>
+              <li>Switch the preview bar from <strong>Select</strong> (click-to-edit) to <strong>Browse</strong> to test buttons, filter tabs, copy-IP rows, and links interactively.</li>
+              <li>Made a mistake? Use <strong>Undo / Redo</strong> (<code>Ctrl+Z</code> / <code>Ctrl+Shift+Z</code>) or open <code>⋯</code> → <strong>Discard Local Draft</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-step-num">3</span> Upload images &amp; customize theme</div>
+            <ul>
+              <li>Click <strong>Upload</strong> next to any avatar, banner, or merch image field (or open the <strong>Media</strong> tab) to stage PNG/JPG/WebP/GIF images under 4 MB. They preview immediately and commit into <code>assets/uploads/</code> when published.</li>
+              <li>Open <strong>Theme &amp; Brand</strong> to switch pastel color palettes, set custom accent hex colors, toggle floating pastel charms, or update footer &amp; SEO text.</li>
+            </ul>
+          </div>
+
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-step-num">4</span> Connect GitHub (one-time) &amp; Publish</div>
+            <ul>
+              <li>Click <strong>Connect GitHub</strong> and paste a Fine-Grained Personal Access Token scoped only to <code>Femboy-Hangout-Website</code> with <strong>Contents: Read and write</strong> (and <strong>Pull requests: Read and write</strong> if you want PR mode). Your token stays only in your browser.</li>
+              <li>If another admin edited the site recently, click <code>⋯</code> → <strong>Pull Latest from GitHub</strong> first so you start from the newest version.</li>
+              <li>Click <strong>Publish</strong>, write a short summary (e.g. <em>"Add new Roblox game"</em>), and choose <strong>Direct to branch (Live)</strong> (Cloudflare deploys automatically in seconds) or <strong>Open Pull Request</strong> for another admin to review first.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="st-btn" id="help-open-gh-btn"><i class="fab fa-github" aria-hidden="true"></i> Connect GitHub</button>
+        <button type="button" class="st-btn st-btn-primary" data-close-modal>Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="studio-toast" id="studio-toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/markdown.js"></script>
+  <script src="schemas.js"></script>
+  <script src="github.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

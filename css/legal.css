@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Femboy Hangout — Legal & Rules Pages (tos.html, privacy.html, rules.html)
+   Built on css/tokens.css + css/site.css
+   ========================================================================== */
+
+.legal-container {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3.5rem;
+}
+
+.legal-header-card {
+  margin-bottom: 1.5rem;
+}
+
+.legal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.55rem;
+}
+
+.legal-header-card h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 0.85rem;
+}
+
+.legal-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.legal-summary {
+  background: var(--surface-muted);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 1.1rem 1.35rem;
+  color: var(--ink);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.legal-summary strong {
+  color: var(--accent);
+}
+
+.legal-toc {
+  margin-bottom: 1.5rem;
+}
+
+.legal-toc h2 {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.85rem;
+}
+
+.legal-toc ol {
+  columns: 2;
+  column-gap: 2rem;
+  list-style: none;
+  display: block;
+}
+
+.legal-toc li {
+  break-inside: avoid;
+  margin-bottom: 0.4rem;
+}
+
+.legal-toc a {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.legal-toc a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.legal-body-card section {
+  scroll-margin-top: 6rem;
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-body-card section:last-of-type {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.legal-body-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+
+.legal-body-card .table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.legal-body-card .table-wrap table {
+  margin: 0;
+}
+
+.legal-cta-bar {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .legal-container {
+    padding: 1.25rem 1rem 2.5rem;
+  }
+
+  .legal-toc ol {
+    columns: 1;
+  }
+}

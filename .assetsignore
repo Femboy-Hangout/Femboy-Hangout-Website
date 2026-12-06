@@ -1,0 +1,11 @@
+.idea
+.git
+.gitignore
+README.md
+ADMIN_GUIDE.md
+AGENTS.md
+LICENSE
+package.json
+wrangler.jsonc
+node_modules
+.wrangler
