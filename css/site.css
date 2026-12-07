@@ -374,12 +374,6 @@ main {
   position: relative;
 }
 
-/* Defer rendering strictly below-the-fold sections with intrinsic placeholder height */
-.site-section:nth-of-type(n + 3) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto none auto 420px;
-}
-
 .section-head {
   display: flex;
   flex-wrap: wrap;

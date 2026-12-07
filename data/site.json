@@ -30,8 +30,10 @@
   "footer": {
     "message": "Enjoy yourselves and have fun :)",
     "subtext": "Femboy Hangout is a volunteer-run, strictly SFW community.",
+    "supportName": "Guusje",
     "supportEmail": "guusje@femboyhangout.org",
     "links": [
+      { "label": "Contact Us", "href": "#contact" },
       { "label": "Rules", "href": "rules.html" },
       { "label": "FemboyMC Terms", "href": "tos.html" },
       { "label": "Privacy Policy", "href": "privacy.html" }
@@ -294,15 +296,15 @@
       "subtitle": "The volunteers keeping Femboy Hangout safe, cozy, and running smoothly.",
       "members": [
         {
-          "id": "staff-leadership",
-          "name": "Leadership Team",
-          "role": "Founders & Owners",
+          "id": "staff-guusje",
+          "name": "Guusje",
+          "role": "Owner & Founder",
           "group": "Leadership",
           "pronouns": "",
-          "bio": "Guiding Femboy Hangout's strictly SFW mission, long-term projects, and community safety. Edit this card or add individual staff members in /admin!",
+          "bio": "Owner and operator of Femboy Hangout and FemboyMC — guiding our strictly SFW mission, community projects, store, and support.",
           "avatar": "icon.png",
-          "linkLabel": "Discord",
-          "linkUrl": "https://discord.gg/femboyhangout"
+          "linkLabel": "Email Guusje",
+          "linkUrl": "mailto:guusje@femboyhangout.org"
         },
         {
           "id": "staff-mods",
@@ -443,6 +445,28 @@
           "label": "Bluesky",
           "handle": "@femboyhangout.bsky.social",
           "url": "https://bsky.app/profile/femboyhangout.bsky.social"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "type": "custom",
+      "visible": true,
+      "navLabel": "Contact Us",
+      "title": "Contact Us",
+      "subtitle": "Questions about Femboy Hangout, FemboyMC, our PayNow store, or support? Get in touch directly.",
+      "layout": "wide",
+      "markdown": "Femboy Hangout and FemboyMC are owned and operated by **Guusje** alongside our volunteer community staff team.\n\n- **Contact Name:** Guusje\n- **Support Email:** [guusje@femboyhangout.org](mailto:guusje@femboyhangout.org)\n- **Community Support:** Open a support ticket anytime on our [Discord server](https://discord.gg/femboyhangout)",
+      "buttons": [
+        {
+          "label": "Email Guusje",
+          "url": "mailto:guusje@femboyhangout.org",
+          "style": "primary"
+        },
+        {
+          "label": "Join Discord Support",
+          "url": "https://discord.gg/femboyhangout",
+          "style": "discord"
         }
       ]
     }

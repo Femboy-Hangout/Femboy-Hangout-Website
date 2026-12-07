@@ -204,8 +204,10 @@
     if (!footer) return;
     const f = site.footer || {};
     const links = f.links || [];
+    const supportName = String(f.supportName || '').trim();
     const supportEmail = String(f.supportEmail || '').trim();
     const supportHref = supportEmail ? sanitizeUrl(`mailto:${supportEmail}`) : '';
+    const supportLabel = supportName ? `Support (${supportName}):` : 'Support:';
 
     footer.innerHTML = `
       <div class="footer-inner">
@@ -214,7 +216,7 @@
           ${f.subtext ? `<p class="footer-sub">${escapeHtml(f.subtext)}</p>` : ''}
           ${
             supportEmail && supportHref !== '#'
-              ? `<p class="footer-support"><i class="fas fa-envelope" aria-hidden="true"></i> <span>Support:</span> <a href="${escapeHtml(supportHref)}">${escapeHtml(supportEmail)}</a></p>`
+              ? `<p class="footer-support"><i class="fas fa-envelope" aria-hidden="true"></i> <span>${escapeHtml(supportLabel)}</span> <a href="${escapeHtml(supportHref)}">${escapeHtml(supportEmail)}</a></p>`
               : ''
           }
         </div>

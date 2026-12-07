@@ -211,8 +211,10 @@
 
     const footer = document.getElementById('site-footer');
     if (footer) {
+      const supportName = String(state.site?.footer?.supportName || '').trim();
       const supportEmail = String(state.site?.footer?.supportEmail || '').trim();
       const supportHref = supportEmail ? sanitizeUrl(`mailto:${supportEmail}`) : '';
+      const supportLabel = supportName ? `Support (${supportName}):` : 'Support:';
       footer.innerHTML = `
         <div class="footer-inner">
           <div>
@@ -220,12 +222,13 @@
             <p class="footer-sub">${escapeHtml(state.site?.footer?.subtext || 'Part of the Femboy Hangout community.')}</p>
             ${
               supportEmail && supportHref !== '#'
-                ? `<p class="footer-support"><i class="fas fa-envelope" aria-hidden="true"></i> <span>Support:</span> <a href="${escapeHtml(supportHref)}">${escapeHtml(supportEmail)}</a></p>`
+                ? `<p class="footer-support"><i class="fas fa-envelope" aria-hidden="true"></i> <span>${escapeHtml(supportLabel)}</span> <a href="${escapeHtml(supportHref)}">${escapeHtml(supportEmail)}</a></p>`
                 : ''
             }
           </div>
           <div class="footer-links">
             <a href="index.html">Home</a>
+            <a href="index.html#contact">Contact Us</a>
             <a href="rules.html">Rules</a>
             <a href="tos.html">Terms of Service</a>
             <a href="privacy.html">Privacy Policy</a>
