@@ -155,7 +155,7 @@
           </button>
         </div>
       </nav>
-      <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer" id="mobile-drawer" inert>
         <ul>
           ${links.map((l) => `<li><a ${linkAttrs(l.href)}>${escapeHtml(l.label)} <i class="fas fa-chevron-right" style="font-size:0.72rem;opacity:0.5" aria-hidden="true"></i></a></li>`).join('')}
           ${
@@ -175,19 +175,26 @@
     const menuBtn = document.getElementById('mobile-menu-btn');
     const drawer = document.getElementById('mobile-drawer');
     if (menuBtn && drawer) {
-      menuBtn.addEventListener('click', () => {
-        const open = drawer.classList.toggle('open');
+      const setDrawerOpen = (open, restoreFocus = false) => {
+        drawer.classList.toggle('open', open);
+        drawer.inert = !open;
         menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         menuBtn.innerHTML = open
           ? '<i class="fas fa-times" aria-hidden="true"></i>'
           : '<i class="fas fa-bars" aria-hidden="true"></i>';
+        if (!open && restoreFocus) menuBtn.focus();
+      };
+
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setDrawerOpen(!drawer.classList.contains('open'));
       });
       drawer.querySelectorAll('a').forEach((a) => {
-        a.addEventListener('click', () => {
-          drawer.classList.remove('open');
-          menuBtn.setAttribute('aria-expanded', 'false');
-          menuBtn.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i>';
-        });
+        a.addEventListener('click', () => setDrawerOpen(false));
+      });
+      drawer.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setDrawerOpen(false, true);
       });
     }
   }
@@ -311,11 +318,11 @@
             ${
               kinds.length > 1
                 ? `<div class="filter-tabs" role="tablist" aria-label="Filter announcements">
-                    <button type="button" role="tab" aria-selected="${currentFilter === 'all'}" class="filter-tab ${currentFilter === 'all' ? 'active' : ''}" data-ann-filter="all">All</button>
+                    <button type="button" role="tab" aria-selected="${currentFilter === 'all'}" tabindex="${currentFilter === 'all' ? '0' : '-1'}" class="filter-tab ${currentFilter === 'all' ? 'active' : ''}" data-ann-filter="all">All</button>
                     ${kinds
                       .map(
                         (k) =>
-                          `<button type="button" role="tab" aria-selected="${currentFilter === k}" class="filter-tab ${currentFilter === k ? 'active' : ''}" data-ann-filter="${escapeHtml(k)}">${escapeHtml(kindLabel[k] || k)}s</button>`
+                          `<button type="button" role="tab" aria-selected="${currentFilter === k}" tabindex="${currentFilter === k ? '0' : '-1'}" class="filter-tab ${currentFilter === k ? 'active' : ''}" data-ann-filter="${escapeHtml(k)}">${escapeHtml(kindLabel[k] || k)}s</button>`
                       )
                       .join('')}
                   </div>`
@@ -369,12 +376,13 @@
           </div>
           <div class="games-grid">
             ${games
-              .map((game) => {
+              .map((game, gi) => {
                 const banner = resolveAsset(game.bannerImage);
                 const addresses = Array.isArray(game.addresses) ? game.addresses : [];
                 const modes = Array.isArray(game.modes) ? game.modes : [];
                 const links = Array.isArray(game.links) ? game.links : [];
                 const platformName = (game.platform || 'custom').toUpperCase();
+                const safeSecId = String(sec.id || 'games').replace(/[^a-zA-Z0-9_-]/g, '');
 
                 return `
                   <article class="card card-interactive game-card">
@@ -396,23 +404,29 @@
                       addresses.length
                         ? `<div class="address-list">
                             ${addresses
-                              .map(
-                                (addr) => `
-                              <button type="button" class="address-row" data-copy-address="${escapeHtml(addr.address || '')}" title="Click to copy ${escapeHtml(addr.address || '')}">
-                                <div class="address-info">
-                                  <div class="address-label-row">
-                                    <span>${escapeHtml(addr.label || 'Server IP')}</span>
-                                    ${addr.version ? `<span>· ${escapeHtml(addr.version)}</span>` : ''}
+                              .map((addr, ai) => {
+                                const targetId = `copy-addr-${safeSecId}-${gi}-${ai}`;
+                                const addrText = addr.address || '';
+                                const addrLabel = addr.label || 'Server IP';
+                                return `
+                              <div class="address-copy-wrap">
+                                <button type="button" class="address-row" command="--copy" commandfor="${escapeHtml(targetId)}" data-copy-address="${escapeHtml(addrText)}" aria-label="Copy ${escapeHtml(addrLabel)} address ${escapeHtml(addrText)}">
+                                  <div class="address-info">
+                                    <div class="address-label-row">
+                                      <span>${escapeHtml(addrLabel)}</span>
+                                      ${addr.version ? `<span>· ${escapeHtml(addr.version)}</span>` : ''}
+                                    </div>
+                                    <div class="address-value">
+                                      <code id="${escapeHtml(targetId)}">${escapeHtml(addrText)}</code>
+                                      ${addr.port ? `<span class="port-chip">Port ${escapeHtml(addr.port)}</span>` : ''}
+                                    </div>
                                   </div>
-                                  <div class="address-value">
-                                    <span>${escapeHtml(addr.address || '')}</span>
-                                    ${addr.port ? `<span class="port-chip">Port ${escapeHtml(addr.port)}</span>` : ''}
-                                  </div>
-                                </div>
-                                <span class="copy-pill"><i class="far fa-copy" aria-hidden="true"></i> <span class="copy-pill-text">Copy IP</span></span>
-                              </button>
-                            `
-                              )
+                                  <span class="copy-pill"><i class="far fa-copy copy-pill-icon" aria-hidden="true"></i> <span class="copy-pill-text">Copy IP</span></span>
+                                </button>
+                                <span class="sr-only" role="status"></span>
+                              </div>
+                            `;
+                              })
                               .join('')}
                           </div>`
                         : ''
@@ -620,11 +634,11 @@
             ${
               groups.length > 1
                 ? `<div class="filter-tabs" role="tablist" aria-label="Filter staff by group">
-                    <button type="button" role="tab" aria-selected="${activeGroup === 'all'}" class="filter-tab ${activeGroup === 'all' ? 'active' : ''}" data-staff-filter="all">All</button>
+                    <button type="button" role="tab" aria-selected="${activeGroup === 'all'}" tabindex="${activeGroup === 'all' ? '0' : '-1'}" class="filter-tab ${activeGroup === 'all' ? 'active' : ''}" data-staff-filter="all">All</button>
                     ${groups
                       .map(
                         (g) =>
-                          `<button type="button" role="tab" aria-selected="${activeGroup === g}" class="filter-tab ${activeGroup === g ? 'active' : ''}" data-staff-filter="${escapeHtml(g)}">${escapeHtml(g)}</button>`
+                          `<button type="button" role="tab" aria-selected="${activeGroup === g}" tabindex="${activeGroup === g ? '0' : '-1'}" class="filter-tab ${activeGroup === g ? 'active' : ''}" data-staff-filter="${escapeHtml(g)}">${escapeHtml(g)}</button>`
                       )
                       .join('')}
                   </div>`
@@ -848,50 +862,197 @@
     if (isPreview && prevScroll > 0) window.scrollTo(0, prevScroll);
   }
 
-  function bindInteractions() {
-    // Click-to-copy server addresses
-    document.querySelectorAll('[data-copy-address]').forEach((btn) => {
-      let timer;
-      btn.addEventListener('click', async (e) => {
-        if (isPreview && state.editClickMode) return;
-        e.stopPropagation();
-        const ip = btn.dataset.copyAddress;
-        const label = btn.querySelector('.copy-pill-text');
-        try {
-          await navigator.clipboard.writeText(ip);
-          btn.classList.add('copied');
-          if (label) label.textContent = 'Copied!';
-          window.FHTheme.showToast(`Copied ${ip} to clipboard`);
-        } catch {
-          window.FHTheme.showToast(`Server IP: ${ip}`);
-        }
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          btn.classList.remove('copied');
-          if (label) label.textContent = 'Copy IP';
-        }, 1700);
+  const copyTimers = new WeakMap();
+  let lastCopyStatus = '';
+  let globalListenersBound = false;
+
+  function reportCopyStatus(btn, ok, copiedText) {
+    const label = btn.querySelector('.copy-pill-text');
+    const icon = btn.querySelector('.copy-pill-icon');
+    const live = btn.nextElementSibling;
+    clearTimeout(copyTimers.get(btn));
+    btn.removeAttribute('data-copied');
+    btn.removeAttribute('data-failed');
+    btn.classList.remove('copied');
+
+    let announcement = ok ? `Copied ${copiedText}` : 'Copy failed';
+    if (announcement === lastCopyStatus) announcement += '\u00A0';
+    lastCopyStatus = announcement;
+
+    if (live) live.textContent = '';
+    void btn.offsetWidth;
+
+    if (ok) {
+      btn.setAttribute('data-copied', '');
+      btn.classList.add('copied');
+      if (label) label.textContent = 'Copied!';
+      if (icon) icon.className = 'fas fa-check copy-pill-icon';
+      window.FHTheme.showToast(`Copied ${copiedText} to clipboard`);
+    } else {
+      btn.setAttribute('data-failed', '');
+      if (label) label.textContent = 'Copy failed';
+      if (icon) icon.className = 'fas fa-exclamation-circle copy-pill-icon';
+      window.FHTheme.showToast(`Server IP: ${copiedText}`);
+    }
+
+    if (live) requestAnimationFrame(() => (live.textContent = announcement));
+
+    copyTimers.set(
+      btn,
+      setTimeout(() => {
+        btn.removeAttribute('data-copied');
+        btn.removeAttribute('data-failed');
+        btn.classList.remove('copied');
+        if (label) label.textContent = 'Copy IP';
+        if (icon) icon.className = 'far fa-copy copy-pill-icon';
+        if (live) live.textContent = '';
+      }, 2000)
+    );
+  }
+
+  async function handleCopyCommand(btn, target) {
+    if (!btn || (isPreview && state.editClickMode)) return;
+    const text = (target ? target.innerText : btn.dataset.copyAddress || '').trim();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      reportCopyStatus(btn, true, text);
+    } catch {
+      reportCopyStatus(btn, false, text);
+    }
+  }
+
+  function bindGlobalListenersOnce() {
+    if (globalListenersBound) return;
+    globalListenersBound = true;
+
+    // Invoker Commands (command="--copy") with progressive click fallback when unsupported
+    if ('CommandEvent' in window) {
+      document.addEventListener(
+        'command',
+        (event) => {
+          if (event.command === '--copy') {
+            handleCopyCommand(event.source, event.target);
+          }
+        },
+        true
+      );
+    } else {
+      document.addEventListener('click', (event) => {
+        if (event.defaultPrevented) return;
+        const btn = event.target.closest('button[command="--copy"]');
+        if (!btn) return;
+        const target = document.getElementById(btn.getAttribute('commandfor'));
+        handleCopyCommand(btn, target);
       });
+    }
+
+    // Close mobile drawer on Escape (restoring focus) or outside click
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const drawer = document.getElementById('mobile-drawer');
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      if (drawer && drawer.classList.contains('open')) {
+        drawer.classList.remove('open');
+        drawer.inert = true;
+        if (menuBtn) {
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuBtn.setAttribute('aria-label', 'Open menu');
+          menuBtn.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i>';
+          menuBtn.focus();
+        }
+      }
     });
 
-    // Announcement filter tabs
+    document.addEventListener('click', (e) => {
+      const drawer = document.getElementById('mobile-drawer');
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      if (drawer && drawer.classList.contains('open') && !drawer.contains(e.target) && !menuBtn?.contains(e.target)) {
+        drawer.classList.remove('open');
+        drawer.inert = true;
+        if (menuBtn) {
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuBtn.setAttribute('aria-label', 'Open menu');
+          menuBtn.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i>';
+        }
+      }
+    });
+  }
+
+  function bindTablistKeyboard(tablist, onSelect) {
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    if (!tabs.length) return;
+    tablist.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      const current = tabs.indexOf(document.activeElement);
+      if (current < 0) return;
+      e.preventDefault();
+      let nextIdx = current;
+      if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = tabs.length - 1;
+      else if (e.key === 'ArrowRight') nextIdx = (current + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (current - 1 + tabs.length) % tabs.length;
+      onSelect(tabs[nextIdx], true);
+    });
+  }
+
+  function bindInteractions() {
+    bindGlobalListenersOnce();
+
+    // In preview Select mode, prevent native Invoker Command activation while letting the section click-to-edit handler select the section
+    if (isPreview) {
+      document.querySelectorAll('[data-copy-address]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          if (state.editClickMode) e.preventDefault();
+        });
+      });
+    }
+
+    // Announcement filter tabs (click + roving-tabindex keyboard nav)
+    const selectAnnTab = (btn, refocus = false) => {
+      if (isPreview && state.editClickMode) return;
+      const val = btn.dataset.annFilter;
+      state.announcementFilter = val;
+      if (state.site) renderSite(state.site);
+      const nextBtn = document.querySelector(`[data-ann-filter="${CSS.escape(val)}"]`);
+      if (nextBtn) {
+        nextBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (refocus) nextBtn.focus();
+      }
+    };
+
     document.querySelectorAll('[data-ann-filter]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         if (isPreview && state.editClickMode) return;
         e.stopPropagation();
-        state.announcementFilter = btn.dataset.annFilter;
-        if (state.site) renderSite(state.site);
+        selectAnnTab(btn, false);
       });
     });
+    const annTablist = document.querySelector('.filter-tabs[aria-label="Filter announcements"]');
+    if (annTablist) bindTablistKeyboard(annTablist, selectAnnTab);
 
-    // Staff group filter tabs
+    // Staff group filter tabs (click + roving-tabindex keyboard nav)
+    const selectStaffTab = (btn, refocus = false) => {
+      if (isPreview && state.editClickMode) return;
+      const val = btn.dataset.staffFilter;
+      state.staffFilter = val;
+      if (state.site) renderSite(state.site);
+      const nextBtn = document.querySelector(`[data-staff-filter="${CSS.escape(val)}"]`);
+      if (nextBtn) {
+        nextBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (refocus) nextBtn.focus();
+      }
+    };
+
     document.querySelectorAll('[data-staff-filter]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         if (isPreview && state.editClickMode) return;
         e.stopPropagation();
-        state.staffFilter = btn.dataset.staffFilter;
-        if (state.site) renderSite(state.site);
+        selectStaffTab(btn, false);
       });
     });
+    const staffTablist = document.querySelector('.filter-tabs[aria-label="Filter staff by group"]');
+    if (staffTablist) bindTablistKeyboard(staffTablist, selectStaffTab);
 
     // Preview click-to-edit bridge & safe internal link interception
     if (isPreview) {

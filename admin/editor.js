@@ -231,6 +231,7 @@
       const active = btn.dataset.pageTab === page;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', String(active));
+      btn.setAttribute('tabindex', active ? '0' : '-1');
     });
 
     const homeTabs = document.getElementById('home-sidebar-tabs');
@@ -387,7 +388,8 @@
   }
 
   function toggleField({ label, checked, onChange }) {
-    const cb = el('input', { type: 'checkbox' });
+    const cb = el('input', { type: 'checkbox', role: 'switch' });
+    cb.setAttribute('switch', '');
     cb.checked = Boolean(checked);
     cb.addEventListener('change', (e) => mutateStructure(() => onChange(e.target.checked), false));
     return el('label', { className: 'toggle-row', style: { cursor: 'pointer' } }, [
@@ -2284,24 +2286,47 @@
       return;
     }
 
+    // Helper for accessible WAI-ARIA tablist keyboard navigation (ArrowLeft/ArrowRight/Home/End)
+    const bindStudioTablist = (tablistEl, onActivate) => {
+      if (!tablistEl) return;
+      const tabs = Array.from(tablistEl.querySelectorAll('[role="tab"]'));
+      tablistEl.addEventListener('keydown', (e) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        const idx = tabs.indexOf(document.activeElement);
+        if (idx < 0) return;
+        e.preventDefault();
+        let nextIdx = idx;
+        if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        else if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        onActivate(tabs[nextIdx]);
+        tabs[nextIdx].focus();
+      });
+    };
+
     // Bind topbar page switcher
     document.querySelectorAll('[data-page-tab]').forEach((btn) => {
       btn.addEventListener('click', () => switchPage(btn.dataset.pageTab));
     });
+    bindStudioTablist(document.getElementById('page-tabs-list'), (tab) => switchPage(tab.dataset.pageTab));
 
     // Bind sidebar tabs (Home)
-    document.querySelectorAll('[data-side-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.activeSideTab = btn.dataset.sideTab;
-        if (state.activeSideTab !== 'sections') state.selectedSectionId = null;
-        document.querySelectorAll('[data-side-tab]').forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        renderSidebar(true);
+    const activateSideTab = (btn) => {
+      state.activeSideTab = btn.dataset.sideTab;
+      if (state.activeSideTab !== 'sections') state.selectedSectionId = null;
+      document.querySelectorAll('[data-side-tab]').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+        b.setAttribute('tabindex', active ? '0' : '-1');
       });
+      renderSidebar(true);
+    };
+    document.querySelectorAll('[data-side-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => activateSideTab(btn));
     });
+    bindStudioTablist(document.getElementById('home-sidebar-tabs'), activateSideTab);
 
     // Bind viewport switcher
     document.querySelectorAll('[data-viewport]').forEach((btn) => {
@@ -2355,17 +2380,106 @@
       }
     });
 
-    // Overflow dropdown
+    // Native popover="auto" overflow menu with keyboard navigation & non-anchor positioning fallback
     const moreBtn = document.getElementById('more-menu-btn');
     const moreMenu = document.getElementById('more-menu');
-    moreBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = moreMenu.classList.toggle('open');
-      moreBtn.setAttribute('aria-expanded', String(open));
+    const supportsPopover = Object.hasOwn(HTMLElement.prototype, 'popover') && typeof moreMenu.showPopover === 'function';
+    const supportsAnchor = window.CSS?.supports?.('position-area', 'block-end');
+    let enterMenuOnOpen = false;
+
+    const getMenuItems = () => Array.from(moreMenu.querySelectorAll('[role="menuitem"]:not([disabled])'));
+
+    const positionMenuFallback = () => {
+      if (supportsAnchor) return;
+      const btnRect = moreBtn.getBoundingClientRect();
+      const menuRect = moreMenu.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - menuRect.height - 8, btnRect.bottom + 6);
+      const left = Math.max(8, Math.min(window.innerWidth - menuRect.width - 8, btnRect.right - menuRect.width));
+      moreMenu.style.top = `${Math.max(8, top)}px`;
+      moreMenu.style.left = `${left}px`;
+    };
+
+    const closeMoreMenu = () => {
+      if (supportsPopover) {
+        if (moreMenu.matches(':popover-open')) moreMenu.hidePopover();
+      } else {
+        moreMenu.classList.remove('open');
+        moreBtn.setAttribute('aria-expanded', 'false');
+      }
+    };
+
+    if (supportsPopover) {
+      moreMenu.addEventListener('toggle', (e) => {
+        const isOpen = e.newState === 'open';
+        moreBtn.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) {
+          positionMenuFallback();
+          if (enterMenuOnOpen) {
+            enterMenuOnOpen = false;
+            getMenuItems()[0]?.focus();
+          }
+        }
+      });
+    } else {
+      moreBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = moreMenu.classList.toggle('open');
+        moreBtn.setAttribute('aria-expanded', String(open));
+        if (open) {
+          positionMenuFallback();
+          if (enterMenuOnOpen) {
+            enterMenuOnOpen = false;
+            getMenuItems()[0]?.focus();
+          }
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (moreMenu.classList.contains('open') && !moreMenu.contains(e.target) && !moreBtn.contains(e.target)) {
+          closeMoreMenu();
+        }
+      });
+    }
+
+    moreBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+        enterMenuOnOpen = true;
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (supportsPopover) {
+            if (!moreMenu.matches(':popover-open')) moreMenu.showPopover();
+            else getMenuItems()[0]?.focus();
+          } else if (!moreMenu.classList.contains('open')) {
+            moreBtn.click();
+          } else {
+            getMenuItems()[0]?.focus();
+          }
+        }
+      }
     });
-    document.addEventListener('click', () => {
-      moreMenu.classList.remove('open');
-      moreBtn.setAttribute('aria-expanded', 'false');
+
+    moreMenu.addEventListener('keydown', (e) => {
+      if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+        const items = getMenuItems();
+        if (!items.length) return;
+        e.preventDefault();
+        const current = items.indexOf(document.activeElement);
+        let next = 0;
+        if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = items.length - 1;
+        else if (e.key === 'ArrowDown') next = current < 0 ? 0 : (current + 1) % items.length;
+        else if (e.key === 'ArrowUp') next = current < 0 ? items.length - 1 : (current - 1 + items.length) % items.length;
+        items[next].focus();
+      } else if (e.key === 'Escape' && !supportsPopover) {
+        e.preventDefault();
+        closeMoreMenu();
+        moreBtn.focus();
+      } else if (e.key === 'Tab') {
+        closeMoreMenu();
+      }
+    });
+
+    moreMenu.addEventListener('click', (e) => {
+      if (e.target.closest('[role="menuitem"]')) closeMoreMenu();
     });
 
     document.getElementById('help-guide-btn').addEventListener('click', () => openModal('modal-help'));
@@ -2467,6 +2581,7 @@
           const active = b.dataset.sideTab === 'sections';
           b.classList.toggle('active', active);
           b.setAttribute('aria-selected', String(active));
+          b.setAttribute('tabindex', active ? '0' : '-1');
         });
         renderSidebar(true);
       } else if (msg.type === 'FH_NAVIGATE_PAGE' && msg.page) {

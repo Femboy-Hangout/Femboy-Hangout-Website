@@ -104,7 +104,7 @@
         const tbody = `<tbody>${rows
           .map((r) => `<tr>${headers.map((_, ci) => `<td>${renderInline(r[ci] || '')}</td>`).join('')}</tr>`)
           .join('')}</tbody>`;
-        html.push(`<div class="table-wrap"><table>${thead}${tbody}</table></div>`);
+        html.push(`<div class="table-wrap" tabindex="0" role="region" aria-label="Data table"><table>${thead}${tbody}</table></div>`);
         continue;
       }
 

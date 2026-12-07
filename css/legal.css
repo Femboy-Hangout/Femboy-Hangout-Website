@@ -116,13 +116,25 @@
 
 .legal-body-card .table-wrap {
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   margin: 1rem 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
 }
 
+.legal-body-card .table-wrap:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .legal-body-card .table-wrap table {
   margin: 0;
+}
+
+.legal-body-card .table-wrap thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--surface-muted);
 }
 
 .legal-cta-bar {

@@ -61,7 +61,7 @@
           </button>
         </div>
       </nav>
-      <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer" id="mobile-drawer" inert>
         <ul>
           ${links.map((l) => `<li><a href="${escapeHtml(l.href)}"${l.slug === state.docSlug ? ' aria-current="page"' : ''}>${escapeHtml(l.label)}</a></li>`).join('')}
         </ul>
@@ -74,12 +74,59 @@
     const menuBtn = document.getElementById('mobile-menu-btn');
     const drawer = document.getElementById('mobile-drawer');
     if (menuBtn && drawer) {
-      menuBtn.addEventListener('click', () => {
-        const open = drawer.classList.toggle('open');
+      const setDrawerOpen = (open, restoreFocus = false) => {
+        drawer.classList.toggle('open', open);
+        drawer.inert = !open;
         menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menuBtn.innerHTML = open
+          ? '<i class="fas fa-times" aria-hidden="true"></i>'
+          : '<i class="fas fa-bars" aria-hidden="true"></i>';
+        if (!open && restoreFocus) menuBtn.focus();
+      };
+
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setDrawerOpen(!drawer.classList.contains('open'));
+      });
+      drawer.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => setDrawerOpen(false));
+      });
+      drawer.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setDrawerOpen(false, true);
       });
     }
   }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const drawer = document.getElementById('mobile-drawer');
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    if (drawer && drawer.classList.contains('open')) {
+      drawer.classList.remove('open');
+      drawer.inert = true;
+      if (menuBtn) {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Open menu');
+        menuBtn.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i>';
+        menuBtn.focus();
+      }
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    const drawer = document.getElementById('mobile-drawer');
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    if (drawer && drawer.classList.contains('open') && !drawer.contains(e.target) && !menuBtn?.contains(e.target)) {
+      drawer.classList.remove('open');
+      drawer.inert = true;
+      if (menuBtn) {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Open menu');
+        menuBtn.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i>';
+      }
+    }
+  });
 
   function renderDocument(site, legal, options = {}) {
     state.site = site || state.site;

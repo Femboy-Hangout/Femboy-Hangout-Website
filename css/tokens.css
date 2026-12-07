@@ -57,10 +57,12 @@
   --kofi-hover: #ad2b2f;
   --success: #187343;
   --success-soft: rgba(24, 115, 67, 0.12);
+  --success-on: #ffffff;
   --warning: #8f5505;
   --warning-soft: rgba(143, 85, 5, 0.12);
   --danger: #bd2848;
   --danger-soft: rgba(189, 40, 72, 0.12);
+  --danger-on: #ffffff;
 
   /* Shadows */
   --shadow-xs: 0 1px 2px rgba(42, 26, 54, 0.05);
@@ -76,9 +78,16 @@
   --radius-pill: 999px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Layout */
+  /* Layout & Accessible Touch Targets (WCAG 2.5.8 / 2.5.5) */
   --container-max: 1140px;
   --container-narrow: 860px;
+  --target-size: 24px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
 }
 
 /* Sync CSS color-scheme cascade with <meta name="color-scheme"> override */
@@ -181,10 +190,12 @@
   --kofi-hover: #b82f33;
   --success: #58c982;
   --success-soft: rgba(88, 201, 130, 0.16);
+  --success-on: #0d1f14;
   --warning: #f0b451;
   --warning-soft: rgba(240, 180, 81, 0.16);
   --danger: #f5738b;
   --danger-soft: rgba(245, 115, 139, 0.16);
+  --danger-on: #210a0f;
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.24), 0 10px 24px -8px rgba(0, 0, 0, 0.36);
@@ -252,10 +263,25 @@
   padding: 0;
 }
 
+/* Progressive cross-document view transitions between MPA pages */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: calc(5.75rem + env(safe-area-inset-top, 0px));
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -263,8 +289,9 @@ body {
   color: var(--ink);
   background-color: var(--bg);
   min-height: 100vh;
+  min-height: 100dvh;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-wrap: break-word;
 }
 
 .theme-switching *,
@@ -273,13 +300,32 @@ body {
   transition: none !important;
 }
 
+/* Browser UI selection theming */
+::selection {
+  background: var(--accent);
+  color: var(--accent-on);
+}
+
+/* Targeted typographic line wrapping (never on *) */
+h1, h2, h3, th {
+  text-wrap: balance;
+}
+
+p, li, blockquote {
+  text-wrap: pretty;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
 /* Soft organic ambient washes (no harsh neon, no grids) */
 .ambient-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
+  overflow: clip;
   background:
     radial-gradient(ellipse 65% 55% at 10% 6%, var(--wash-1), transparent 68%),
     radial-gradient(ellipse 58% 50% at 92% 14%, var(--wash-2), transparent 66%),
@@ -291,7 +337,7 @@ body {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .charm-el {
@@ -305,10 +351,12 @@ body {
   color: var(--secondary);
 }
 
+/* Targeted reduced-motion: disable spatial motion & floating charms while keeping subtle color transitions */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   .charm-el { animation: none !important; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  .card-interactive:hover,
+  .btn:hover,
+  .icon-btn:hover { transform: none !important; }
 }
 
 a {
@@ -326,6 +374,12 @@ button {
   cursor: pointer;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  button:active:not(:disabled) {
+    scale: 0.98;
+  }
+}
+
 :focus-visible {
   outline: 2.5px solid var(--accent);
   outline-offset: 3px;
@@ -333,7 +387,8 @@ button {
 }
 
 img {
-  max-width: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
   display: block;
 }
 
@@ -354,8 +409,8 @@ img {
 .skip-link:focus,
 .skip-link:focus-visible {
   position: fixed;
-  top: 0.75rem;
-  left: 0.75rem;
+  top: max(0.75rem, env(safe-area-inset-top, 0px));
+  left: max(0.75rem, env(safe-area-inset-left, 0px));
   z-index: 1000;
   padding: 0.65rem 1.1rem;
   border-radius: var(--radius-pill);
@@ -364,4 +419,34 @@ img {
   font-weight: 700;
   font-size: 0.92rem;
   box-shadow: var(--shadow-lg);
+}
+
+/* Windows High Contrast / Forced Colors Mode support */
+@media (forced-colors: active) {
+  .ambient-bg,
+  .charms-layer {
+    display: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .card,
+  .nav-pill,
+  .mobile-drawer,
+  .btn,
+  .icon-btn,
+  .filter-tabs,
+  .badge,
+  .address-row {
+    border: 1px solid CanvasText;
+  }
+
+  [role="tab"][aria-selected="true"],
+  [aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }

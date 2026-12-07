@@ -54,6 +54,23 @@ button, input, textarea, select {
 
 button { cursor: pointer; }
 
+::selection {
+  background: var(--st-accent);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--st-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button:active:not(:disabled) {
+    scale: 0.98;
+  }
+}
+
 /* ==========================================================================
    Top Studio Bar
    ========================================================================== */
@@ -62,6 +79,7 @@ button { cursor: pointer; }
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
 }
 
 .studio-topbar {
@@ -266,28 +284,65 @@ button { cursor: pointer; }
   object-fit: cover;
 }
 
-/* Overflow Dropdown */
+/* Overflow Popover Menu */
 .dropdown-wrap {
   position: relative;
 }
 
 .dropdown-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
   min-width: 215px;
   background: var(--st-surface);
   border: 1px solid var(--st-border);
   border-radius: var(--st-radius);
   box-shadow: 0 12px 32px rgba(34, 23, 44, 0.15);
   padding: 0.35rem;
-  display: none;
-  z-index: 200;
+  color: var(--st-ink);
 }
 
+.dropdown-menu[popover] {
+  margin: 0;
+  inset: auto;
+}
+
+@supports (position-area: block-end) {
+  .dropdown-menu[popover] {
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    margin-block-start: 6px;
+  }
+}
+
+@supports not (position-area: block-end) {
+  .dropdown-menu[popover] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+  }
+}
+
+.dropdown-menu[popover]:popover-open,
 .dropdown-menu.open {
   display: grid;
   gap: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dropdown-menu[popover] {
+    opacity: 0;
+    translate: 0 -4px;
+    transition: opacity 0.14s ease-out, translate 0.14s ease-out, display 0.14s ease-out, overlay 0.14s ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .dropdown-menu[popover]:popover-open {
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
 }
 
 .dropdown-item {
@@ -299,12 +354,14 @@ button { cursor: pointer; }
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--st-ink);
+  text-decoration: none;
   display: flex;
   align-items: center;
   gap: 0.55rem;
 }
 
-.dropdown-item:hover {
+.dropdown-item:hover,
+.dropdown-item:focus-visible {
   background: var(--st-surface-3);
 }
 
@@ -363,6 +420,7 @@ button { cursor: pointer; }
 
 .sidebar-tab:hover { color: var(--st-ink); }
 
+.sidebar-tab[aria-selected="true"],
 .sidebar-tab.active {
   color: var(--st-accent);
   border-bottom-color: var(--st-accent);
@@ -372,6 +430,9 @@ button { cursor: pointer; }
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--st-border-strong) transparent;
   padding: 1rem;
 }
 
@@ -633,7 +694,7 @@ button { cursor: pointer; }
 .st-input:focus,
 .st-textarea:focus,
 .st-select:focus {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: var(--st-accent);
   box-shadow: 0 0 0 3px var(--st-accent-soft);
 }
@@ -693,6 +754,11 @@ button { cursor: pointer; }
   background: var(--st-border-strong);
   transition: background-color 0.16s ease;
   cursor: pointer;
+}
+
+.switch input:focus-visible + .switch-slider {
+  outline: 2.5px solid var(--st-accent);
+  outline-offset: 2px;
 }
 
 .switch-slider::before {
@@ -994,24 +1060,48 @@ button { cursor: pointer; }
 dialog.studio-dialog {
   margin: auto;
   padding: 0;
-  width: min(560px, calc(100vw - 2rem));
+  width: min(560px, calc(100dvw - 2rem));
   max-height: 90vh;
+  max-height: 90dvh;
   background: var(--st-surface);
   color: var(--st-ink);
   border: 1px solid var(--st-border);
   border-radius: 20px;
   box-shadow: 0 24px 64px rgba(18, 10, 28, 0.28);
   overflow: hidden;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.studio-dialog {
+    transform: translateY(10px) scale(0.97);
+  }
 }
 
 dialog.studio-dialog[open] {
   display: flex;
   flex-direction: column;
-  animation: modalIn 0.2s ease;
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(10px) scale(0.97);
+    }
+  }
 }
 
 dialog.studio-dialog.wide {
-  width: min(700px, calc(100vw - 2rem));
+  width: min(700px, calc(100dvw - 2rem));
 }
 
 dialog.studio-dialog:modal {
@@ -1019,15 +1109,31 @@ dialog.studio-dialog:modal {
 }
 
 dialog.studio-dialog::backdrop {
-  background: rgba(24, 16, 32, 0.52);
-  backdrop-filter: blur(4px);
+  background: rgba(24, 16, 32, 0);
+  backdrop-filter: blur(0px);
   overflow: hidden;
   overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
 }
 
-@keyframes modalIn {
-  from { opacity: 0; transform: translateY(10px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+dialog.studio-dialog[open]::backdrop {
+  background: rgba(24, 16, 32, 0.52);
+  backdrop-filter: blur(4px);
+
+  @starting-style {
+    background: rgba(24, 16, 32, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.studio-dialog,
+  dialog.studio-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
 }
 
 .modal-header {
@@ -1045,12 +1151,14 @@ dialog.studio-dialog::backdrop {
   font-family: var(--st-font-display);
   font-size: 1.15rem;
   font-weight: 800;
+  text-wrap: balance;
   margin: 0;
 }
 
 .modal-body {
   padding: 1.25rem 1.3rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: grid;
   gap: 1rem;
 }
@@ -1297,6 +1405,7 @@ dialog.studio-dialog::backdrop {
   .studio-app {
     height: auto;
     min-height: 100vh;
+    min-height: 100dvh;
   }
   .studio-topbar {
     height: auto;
@@ -1313,8 +1422,36 @@ dialog.studio-dialog::backdrop {
   }
   .preview-stage {
     height: 70vh;
+    height: 70dvh;
   }
   .section-picker-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Windows High Contrast / Forced Colors Mode support */
+@media (forced-colors: active) {
+  dialog.studio-dialog,
+  .dropdown-menu,
+  .st-btn,
+  .seg-group,
+  .field-card,
+  .item-box,
+  .section-row,
+  .switch-slider {
+    border: 1px solid CanvasText;
+  }
+
+  .seg-btn[aria-selected="true"],
+  .seg-btn[aria-pressed="true"],
+  .sidebar-tab[aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  :focus-visible,
+  .switch input:focus-visible + .switch-slider {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
   }
 }

@@ -76,7 +76,7 @@ If you add a new modular section `type` to `data/site.json`, update **all four**
   - Iframe → Studio: `FH_PREVIEW_READY`, `FH_SECTION_CLICKED` (`{ sectionId }`), `FH_NAVIGATE_PAGE` (`{ page }`).
   - Studio → Iframe: `FH_PREVIEW_UPDATE` (`{ site, legal, docSlug, mediaMap, previewMode, editClickMode, selectedSectionId }`), `FH_SELECT_SECTION` (`{ sectionId }`).
 - **Prevent nested `/admin` iframes:** Both `js/renderer.js` and `js/legal-renderer.js` intercept internal relative links when `?preview=1` is active: `admin/` shows a toast instead of loading nested Studio, and `index.html` / `rules.html` / `tos.html` / `privacy.html` post `FH_NAVIGATE_PAGE` to switch Studio cleanly.
-- **Native `<dialog>` modals:** All `/admin` modals use native `<dialog class="studio-dialog" closedby="any">` opened via `showModal()` (with a small pointer-event light-dismiss fallback for browsers without `closedby` support) and `overscroll-behavior: contain` on `:modal` / `::backdrop`. Do not add redundant `role="dialog"` or `aria-modal="true"` on `<dialog>`.
+- **Native `<dialog>` modals & `[popover]` menu:** All `/admin` modals use native `<dialog class="studio-dialog" closedby="any">` opened via `showModal()` (with a pointer-event light-dismiss fallback for browsers without `closedby`), `@starting-style` + `overlay` + separate `transition-behavior: allow-discrete` top-layer transitions, and `overscroll-behavior: contain` on `:modal` / `::backdrop`. Do not add redundant `role="dialog"` or `aria-modal="true"` on `<dialog>`. The `/admin` `⋯` menu uses native `popover="auto"` (`popovertarget="more-menu"`) with CSS Anchor Positioning + JS viewport fallback and `ArrowUp`/`ArrowDown`/`Home`/`End` keyboard navigation.
 - **Post-publish image preview continuity:** Uploaded images live in `state.stagedMedia` until published via atomic Git Data API commit (`admin/github.js`). On direct publish, copy their `dataUrl` into `state.publishedMediaPreviews` before clearing `state.stagedMedia` so images do not appear broken in the preview while Cloudflare finishes deploying.
 - **GitHub API branch encoding:** Always use `encodeBranch()` (splitting on `/` before `encodeURIComponent`) for `/git/ref/heads/...` endpoints so slash-containing branch names work cleanly.
 
@@ -85,14 +85,15 @@ If you add a new modular section `type` to `data/site.json`, update **all four**
 ## 3. Security & Modern Web Platform Standards
 
 - **XSS prevention:** Every user- or JSON-sourced string inserted into HTML templates MUST pass through `FHMarkdown.escapeHtml()`. Every link URL MUST pass through `FHMarkdown.sanitizeUrl()`, which strictly blocks `javascript:`, `data:`, and `vbscript:` schemes.
-- **Markdown safety:** `js/markdown.js` escapes raw HTML before inline parsing, adds `scope="col"` to GFM table headers, and maps `#` headings to `<h2>` so pages never end up with multiple `<h1>` elements.
+- **Markdown safety:** `js/markdown.js` escapes raw HTML before inline parsing, adds `scope="col"` to GFM table headers, wraps tables in keyboard-scrollable `<div class="table-wrap" tabindex="0" role="region" aria-label="Data table">`, and maps `#` headings to `<h2>` so pages never end up with multiple `<h1>` elements.
 - **Raster-only image uploads:** `/admin` strictly allows raster image MIME types (`image/png`, `image/jpeg`, `image/webp`, `image/gif`, `image/avif`) and blocks SVG uploads to prevent stored XSS via embedded `<script>` in SVG files.
 - **Subresource Integrity (SRI) & Security Headers:**
   - Every third-party CDN script/stylesheet (e.g. FontAwesome 6.5.2 from `cdnjs.cloudflare.com`) MUST include a verified `integrity="sha512-..."`, `crossorigin="anonymous"`, and `referrerpolicy="no-referrer"`.
   - Keep `_headers` deployed at the asset root (`X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors 'self'` globally so `/admin` can preview pages in an iframe, `frame-ancestors 'none'` + `X-Robots-Tag: noindex, nofollow` on `/admin/*`, and `Cache-Control: no-cache` on `/data/*` so JSON updates reflect immediately while honoring `<link rel="preload" as="fetch">`).
-- **Modern Baseline JavaScript & DOM primitives:**
+- **Modern Baseline HTML, CSS & JS primitives:**
   - Prefer `structuredClone()` over `JSON.parse(JSON.stringify())`, `.toSorted()` over `.slice().sort()`, and `element.replaceChildren()` over `element.innerHTML = ''`.
-  - Use `defer` on non-blocking `<script>` tags, `fetchpriority="high"` + explicit `width`/`height` on the hero LCP image, and `loading="lazy" decoding="async"` on below-the-fold images.
+  - Use Invoker Commands (`command="--copy" commandfor="..."`) with a single non-duplicating `click` fallback when `!('CommandEvent' in window)` and sibling `role="status"` live regions for Copy-IP controls.
+  - Use `defer` on non-blocking `<script>` tags, `fetchpriority="high"` + explicit `width`/`height` on the hero LCP image, `loading="lazy" decoding="async"` on below-the-fold images, `content-visibility: auto` + `contain-intrinsic-size` strictly on below-the-fold sections, dynamic viewport units (`100dvh`), and progressive `@view-transition { navigation: auto; }` gated by `prefers-reduced-motion: no-preference`.
   - Before making significant HTML/CSS/JS changes, consult GoogleChrome's **Modern Web Guidance** (`DISABLE_TELEMETRY=1 npx -y modern-web-guidance@latest`) and keep features on Baseline Widely Available (or use tiny zero-dependency fallbacks).
 - **Token hygiene:** GitHub tokens entered in `/admin` must remain strictly client-side (`localStorage` / `sessionStorage`) and only ever be sent to `https://api.github.com`. Never log tokens or write them to repo files.
 - **Community tone:** Femboy Hangout is **strictly SFW** and LGBTQ+ inclusive. Keep copy warm, welcoming, and respectful.
@@ -101,15 +102,16 @@ If you add a new modular section `type` to `data/site.json`, update **all four**
 
 ## 4. Visual Design & Accessibility Standards
 
-- **Palette, Contrast & Dark Mode (`css/tokens.css` & `js/theme.js`):**
-  - Every text/button/badge color pair across Light mode, Dark mode, all 4 theme presets, and `/admin` Studio MUST meet **WCAG 2.1 AA (`>= 4.5:1`)**.
+- **Palette, Contrast, Forced Colors & Dark Mode (`css/tokens.css` & `js/theme.js`):**
+  - Every text/button/badge color pair across Light mode, Dark mode (including `--success-on` / `--danger-on`), all 4 theme presets, and `/admin` Studio MUST meet **WCAG 2.1 AA (`>= 4.5:1`)**.
   - Light mode uses warm blush/pastel surfaces (`--bg`, `--surface`, `--surface-muted`) with deep plum ink (`--ink`) and WCAG AA+ rose/sky accents.
   - Dark mode uses warm obsidian slate (`#141318` / `#1e1c25`) with luminous pastel rose (`#f486ae`) and sky (`#7ec4ff`) accents. **Avoid purple text on dark backgrounds.**
-  - Synchronize `<meta name="color-scheme">` alongside `document.documentElement.dataset.theme` (including an inline FOUC-prevention `<script>` right after `<meta name="color-scheme">`, cross-tab `storage` sync, `prefers-color-scheme` change listener, and removing `fh_color_mode` when toggling back to OS preference).
+  - Synchronize `<meta name="color-scheme">` alongside `document.documentElement.dataset.theme` (including an inline FOUC-prevention `<script>` right after `<meta name="color-scheme">`, cross-tab `storage` sync, `prefers-color-scheme` change listener, single-frame `.theme-switching` paint guard, and removing `fh_color_mode` when toggling back to OS preference).
+  - Maintain `@media (forced-colors: active)` system-color fallbacks and non-color state indicators (`[aria-selected="true"]` underline, `[aria-current="page"]` underline, never bare `outline: none` on inputs).
 - **Icons:** Only use **FontAwesome 6 Free** (`6.5.2`) icon classes (loaded from cdnjs with SRI) or inline SVGs. **Never** use FontAwesome Pro-only icons (e.g. `fa-sparkles` is Pro — use `fa-wand-magic-sparkles` or `fa-star` instead).
-- **Responsive & Accessible:**
-  - Verify zero horizontal overflow at `390px` mobile width (`scrollWidth <= innerWidth`).
-  - Maintain a single `<h1>` per page, semantic `<header>` / `<main tabindex="-1">` / `<nav aria-label="...">` / `<footer>` landmarks, a Skip-to-main-content link, `role="tab"` + `aria-selected` on filter tabs, `aria-pressed` on toggle buttons, keyboard `:focus-visible` outlines, and `prefers-reduced-motion` support.
+- **Responsive, Typography & Accessible Interactions:**
+  - Never use `overflow-x: hidden` on `html` or `body`; use `overflow-wrap: break-word` / `anywhere`, targeted `text-wrap: balance` (headings) and `text-wrap: pretty` (prose), `scroll-padding-top` for Focus Not Obscured behind sticky headers, and `--target-size` touch-target minimums (`24px` / `44px` on `pointer: coarse`). Verify zero horizontal overflow down to `320px`/`390px`.
+  - Maintain a single `<h1>` per page, semantic `<header>` / `<main tabindex="-1">` / `<nav aria-label="...">` / `<footer>` landmarks, a Skip-to-main-content link, roving-`tabindex` + `ArrowLeft`/`ArrowRight`/`Home`/`End` keyboard navigation on `role="tablist"` widgets, `inert` + `Escape` focus restoration on `#mobile-drawer`, `role="switch"` + `:focus-visible` on switches, and targeted `prefers-reduced-motion` (never global `transition-duration: 0.01ms !important`).
   - Keep the `/admin` top bar single-line at `1280px` desktop width (`white-space: nowrap` on brand/status pills).
 
 ---

@@ -6,6 +6,7 @@
   position: relative;
   z-index: 10;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -27,9 +28,9 @@ main {
 
 .site-header {
   position: sticky;
-  top: 0.85rem;
+  top: max(0.85rem, env(safe-area-inset-top, 0px));
   z-index: 100;
-  padding: 0.85rem 1.5rem 0;
+  padding: 0.85rem max(1.5rem, env(safe-area-inset-right, 0px)) 0 max(1.5rem, env(safe-area-inset-left, 0px));
 }
 
 .nav-bar {
@@ -87,8 +88,10 @@ main {
 }
 
 .nav-links a {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  min-block-size: var(--target-size);
   padding: 0.45rem 0.85rem;
   border-radius: var(--radius-pill);
   color: var(--ink-secondary);
@@ -99,9 +102,19 @@ main {
 }
 
 .nav-links a:hover,
-.nav-links a.active {
+.nav-links a.active,
+.nav-links a[aria-current="page"] {
   background: var(--accent-soft);
   color: var(--accent);
+}
+
+.nav-links a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.85rem;
+  inset-block-end: 0.2rem;
+  border-block-end: 2px solid currentColor;
+  border-radius: 2px;
 }
 
 .nav-actions {
@@ -112,8 +125,8 @@ main {
 }
 
 .icon-btn {
-  width: 38px;
-  height: 38px;
+  min-inline-size: max(38px, var(--target-size));
+  min-block-size: max(38px, var(--target-size));
   border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--surface-muted);
@@ -149,7 +162,12 @@ main {
 
 .mobile-drawer.open {
   display: block;
-  animation: slideDown 0.22s var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-drawer.open {
+    animation: slideDown 0.22s var(--ease);
+  }
 }
 
 .mobile-drawer ul {
@@ -162,13 +180,15 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-block-size: var(--target-size);
   padding: 0.7rem 1rem;
   border-radius: var(--radius-sm);
   color: var(--ink);
   font-weight: 600;
 }
 
-.mobile-drawer a:hover {
+.mobile-drawer a:hover,
+.mobile-drawer a[aria-current="page"] {
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -354,6 +374,12 @@ main {
   position: relative;
 }
 
+/* Defer rendering strictly below-the-fold sections with intrinsic placeholder height */
+.site-section:nth-of-type(n + 3) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 420px;
+}
+
 .section-head {
   display: flex;
   flex-wrap: wrap;
@@ -400,10 +426,14 @@ main {
   border-color: var(--border-strong);
 }
 
-/* Filter Pills */
+/* Filter Tabs — single-row scrollable tablist with non-color selected indicator */
 .filter-tabs {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: inline proximity;
   gap: 0.35rem;
   padding: 0.3rem;
   background: var(--surface-muted);
@@ -412,6 +442,10 @@ main {
 }
 
 .filter-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  min-block-size: var(--target-size);
   border: none;
   background: transparent;
   color: var(--ink-secondary);
@@ -419,6 +453,7 @@ main {
   border-radius: var(--radius-pill);
   font-size: 0.86rem;
   font-weight: 700;
+  white-space: nowrap;
   transition: background-color 0.18s var(--ease), color 0.18s var(--ease), box-shadow 0.18s var(--ease);
 }
 
@@ -426,10 +461,20 @@ main {
   color: var(--ink);
 }
 
+.filter-tab[aria-selected="true"],
 .filter-tab.active {
   background: var(--surface-solid);
   color: var(--accent);
   box-shadow: var(--shadow-xs);
+}
+
+.filter-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.9rem;
+  inset-block-end: 0.16rem;
+  border-block-end: 2.5px solid var(--accent);
+  border-radius: 2px;
 }
 
 /* ==========================================================================
@@ -834,9 +879,16 @@ main {
   border-color: transparent;
 }
 
+.address-row[data-copied] .copy-pill,
 .address-row.copied .copy-pill {
   background: var(--success);
-  color: #ffffff;
+  color: var(--success-on);
+  border-color: transparent;
+}
+
+.address-row[data-failed] .copy-pill {
+  background: var(--danger);
+  color: var(--danger-on);
   border-color: transparent;
 }
 
@@ -1509,8 +1561,8 @@ main {
 
 .toast {
   position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
+  bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+  right: max(1.5rem, env(safe-area-inset-right, 0px));
   z-index: 999;
   background: var(--ink);
   color: var(--bg);
