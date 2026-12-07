@@ -4,30 +4,32 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
   --st-bg: #f4f2f7;
   --st-surface: #ffffff;
   --st-surface-2: #f9f7fb;
   --st-surface-3: #f0ecf5;
   --st-border: #e5dfec;
-  --st-border-strong: #d3c9df;
+  --st-border-strong: #cfc4dc;
   --st-ink: #22172c;
-  --st-ink-2: #5b4c6b;
-  --st-ink-muted: #887a98;
-  --st-accent: #df4d86;
-  --st-accent-hover: #c93b73;
-  --st-accent-soft: rgba(223, 77, 134, 0.11);
-  --st-success: #1f8a52;
-  --st-success-soft: rgba(31, 138, 82, 0.12);
-  --st-warning: #b5700e;
-  --st-warning-soft: rgba(181, 112, 14, 0.12);
-  --st-danger: #d43757;
-  --st-danger-soft: rgba(212, 55, 87, 0.11);
+  --st-ink-2: #554666;
+  --st-ink-muted: #6b5d7a;
+  --st-accent: #c4306d;
+  --st-accent-hover: #aa245b;
+  --st-accent-soft: rgba(196, 48, 109, 0.11);
+  --st-success: #187343;
+  --st-success-soft: rgba(24, 115, 67, 0.12);
+  --st-warning: #8f5505;
+  --st-warning-soft: rgba(143, 85, 5, 0.12);
+  --st-danger: #bd2848;
+  --st-danger-soft: rgba(189, 40, 72, 0.11);
   --st-radius: 12px;
   --st-radius-sm: 8px;
   --st-shadow: 0 1px 3px rgba(34, 23, 44, 0.06), 0 8px 24px -8px rgba(34, 23, 44, 0.09);
   --st-font-display: 'Outfit', system-ui, sans-serif;
   --st-font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
   --st-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  accent-color: var(--st-accent);
 }
 
 *, *::before, *::after {
@@ -974,41 +976,53 @@ button { cursor: pointer; }
 }
 
 /* ==========================================================================
-   Modals & Toast
+   Native Modal Dialogs & Accessibility Utilities
    ========================================================================== */
 
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(24, 16, 32, 0.52);
-  backdrop-filter: blur(4px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  z-index: 300;
+.sr-only {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal-dialog {
-  width: 100%;
-  max-width: 560px;
+dialog.studio-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(560px, calc(100vw - 2rem));
   max-height: 90vh;
   background: var(--st-surface);
+  color: var(--st-ink);
   border: 1px solid var(--st-border);
   border-radius: 20px;
   box-shadow: 0 24px 64px rgba(18, 10, 28, 0.28);
+  overflow: hidden;
+}
+
+dialog.studio-dialog[open] {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   animation: modalIn 0.2s ease;
 }
 
-.modal-dialog.wide {
-  max-width: 700px;
+dialog.studio-dialog.wide {
+  width: min(700px, calc(100vw - 2rem));
+}
+
+dialog.studio-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.studio-dialog::backdrop {
+  background: rgba(24, 16, 32, 0.52);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 @keyframes modalIn {
@@ -1023,12 +1037,15 @@ button { cursor: pointer; }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  flex-shrink: 0;
 }
 
+.modal-header h1,
 .modal-header h2 {
   font-family: var(--st-font-display);
   font-size: 1.15rem;
   font-weight: 800;
+  margin: 0;
 }
 
 .modal-body {

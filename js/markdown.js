@@ -100,7 +100,7 @@
           rows.push(splitTableRow(lines[i]));
           i++;
         }
-        const thead = `<thead><tr>${headers.map((h) => `<th>${renderInline(h)}</th>`).join('')}</tr></thead>`;
+        const thead = `<thead><tr>${headers.map((h) => `<th scope="col">${renderInline(h)}</th>`).join('')}</tr></thead>`;
         const tbody = `<tbody>${rows
           .map((r) => `<tr>${headers.map((_, ci) => `<td>${renderInline(r[ci] || '')}</td>`).join('')}</tr>`)
           .join('')}</tbody>`;

@@ -1,6 +1,6 @@
 /**
- * Theme preset, light/dark mode toggle, custom accent color support,
- * and subtle floating pastel charms ambiance.
+ * Theme preset, <meta name="color-scheme"> synchronized light/dark toggle,
+ * custom accent color support, and subtle floating pastel charms ambiance.
  */
 (function (global) {
   'use strict';
@@ -9,6 +9,9 @@
   const VALID_PRESETS = ['blossom', 'sakura', 'sky', 'berry'];
   let charmsInitialized = false;
   let charmsEnabled = false;
+  let lastThemeConfig = null;
+  let lastForceMode;
+  let listenersBound = false;
 
   function isValidHex(hex) {
     return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(String(hex || '').trim());
@@ -29,31 +32,74 @@
     return lum > 0.62 ? '#1c1220' : '#ffffff';
   }
 
-  function resolveMode(defaultMode, overrideMode) {
-    if (overrideMode === 'light' || overrideMode === 'dark') return overrideMode;
+  function getSystemScheme() {
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light';
+  }
+
+  function getStoredMode() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === 'light' || saved === 'dark') return saved;
     } catch (_) {
-      // ignore storage errors in restricted iframes
+      // ignore storage errors in restricted contexts
     }
+    return null;
+  }
+
+  function syncColorSchemeMeta(metaValue) {
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) meta.setAttribute('content', metaValue);
+  }
+
+  function resolveMode(defaultMode, overrideMode) {
+    if (overrideMode === 'light' || overrideMode === 'dark') {
+      return { mode: overrideMode, meta: overrideMode };
+    }
+    const saved = getStoredMode();
+    if (saved) return { mode: saved, meta: saved };
     if (defaultMode === 'system') {
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light';
+      return { mode: getSystemScheme(), meta: 'light dark' };
     }
-    return defaultMode === 'dark' ? 'dark' : 'light';
+    const fallback = defaultMode === 'dark' ? 'dark' : 'light';
+    return { mode: fallback, meta: fallback };
+  }
+
+  function bindGlobalListeners() {
+    if (listenersBound) return;
+    listenersBound = true;
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === STORAGE_KEY && lastThemeConfig && !lastForceMode) {
+        applyTheme(lastThemeConfig);
+      }
+    });
+
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onSystemChange = () => {
+        if (lastThemeConfig && !lastForceMode && !getStoredMode() && lastThemeConfig.defaultMode === 'system') {
+          applyTheme(lastThemeConfig);
+        }
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+    }
   }
 
   function applyTheme(themeConfig, options = {}) {
     const cfg = themeConfig || {};
-    const root = document.documentElement;
+    lastThemeConfig = cfg;
+    lastForceMode = options.forceMode;
+    bindGlobalListeners();
 
+    const root = document.documentElement;
     const preset = VALID_PRESETS.includes(cfg.preset) ? cfg.preset : 'blossom';
     root.dataset.preset = preset;
 
-    const mode = resolveMode(cfg.defaultMode || 'light', options.forceMode);
+    const { mode, meta } = resolveMode(cfg.defaultMode || 'light', options.forceMode);
     root.dataset.theme = mode;
+    syncColorSchemeMeta(meta);
 
     // Optional custom accent overrides
     if (isValidHex(cfg.customPrimary)) {
@@ -86,13 +132,26 @@
   function toggleMode() {
     const root = document.documentElement;
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const followsSystem = (lastThemeConfig?.defaultMode || 'light') === 'system';
+    const matchesSystem = next === getSystemScheme();
+
+    root.classList.add('theme-switching');
     root.dataset.theme = next;
     try {
-      localStorage.setItem(STORAGE_KEY, next);
+      if (followsSystem && matchesSystem) {
+        localStorage.removeItem(STORAGE_KEY);
+        syncColorSchemeMeta('light dark');
+      } else {
+        localStorage.setItem(STORAGE_KEY, next);
+        syncColorSchemeMeta(next);
+      }
     } catch (_) {
-      // ignore
+      syncColorSchemeMeta(next);
     }
+
     updateModeToggleButtons(next);
+    void root.offsetHeight;
+    root.classList.remove('theme-switching');
     return next;
   }
 
@@ -100,6 +159,7 @@
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       const isDark = mode === 'dark';
       btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      btn.setAttribute('aria-pressed', String(isDark));
       btn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
       btn.innerHTML = isDark
         ? '<i class="fas fa-sun" aria-hidden="true"></i>'
@@ -108,11 +168,8 @@
   }
 
   const CHARM_SVGS = [
-    // Four-point sparkle
     '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>',
-    // Soft heart
     '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor"><path d="M12 20.5s-7.5-4.7-9.5-9.2C1.1 8 3 4.5 6.6 4.5c2.1 0 3.7 1.1 5.4 3 1.7-1.9 3.3-3 5.4-3C21 4.5 22.9 8 21.5 11.3c-2 4.5-9.5 9.2-9.5 9.2z"/></svg>',
-    // Small blossom dot
     '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>'
   ];
 
@@ -121,7 +178,7 @@
     if (!container) return;
 
     if (!enabled) {
-      container.innerHTML = '';
+      container.replaceChildren();
       charmsEnabled = false;
       charmsInitialized = false;
       return;
@@ -130,7 +187,7 @@
     if (charmsInitialized && charmsEnabled) return;
     charmsEnabled = true;
     charmsInitialized = true;
-    container.innerHTML = '';
+    container.replaceChildren();
 
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const spots = [

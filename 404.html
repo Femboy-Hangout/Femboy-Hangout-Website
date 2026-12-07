@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-preset="blossom">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var m = localStorage.getItem('fh_color_mode');
+      if (m === 'dark' || m === 'light') {
+        document.querySelector('meta[name="color-scheme"]').content = m;
+        document.documentElement.dataset.theme = m;
+      }
+    } catch (e) {}
+  </script>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Page Not Found | Femboy Hangout</title>
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="page-shell" style="justify-content:center;align-items:center;padding:2rem 1.25rem">
+    <main class="card" style="max-width:520px;width:100%;text-align:center;padding:2.5rem 2rem">
+      <img src="/icon.png" alt="" width="76" height="76" style="border-radius:20px;margin:0 auto 1.25rem;border:1px solid var(--border-strong)">
+      <p style="font-family:var(--font-display);font-weight:800;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);margin-bottom:0.4rem">404 · Not Found</p>
+      <h1 style="font-family:var(--font-display);font-size:2rem;font-weight:800;letter-spacing:-0.025em;margin-bottom:0.75rem">Looks like you wandered off the path</h1>
+      <p style="color:var(--ink-secondary);margin-bottom:1.6rem">The page you're looking for doesn't exist or may have moved.</p>
+      <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+        <a href="https://discord.gg/femboyhangout" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Join Discord</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

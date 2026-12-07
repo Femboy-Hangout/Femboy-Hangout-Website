@@ -1,24 +1,29 @@
 /* ==========================================================================
    Femboy Hangout — Design Tokens & Theme Presets
-   Modernized Pastel Aesthetic (Light & Dark Modes)
+   Modernized Pastel Aesthetic (Light & Dark Modes, WCAG 2.1 AA Contrast)
    ========================================================================== */
 
 :root {
+  /* Native UI color-scheme synchronization (Baseline + <meta name="color-scheme">) */
+  color-scheme: light dark;
+
   /* Typography */
   --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Default Preset: Blossom (Cotton Candy Pastel) — Light */
-  --accent: #df4d86;
-  --accent-hover: #c93b73;
-  --accent-soft: rgba(223, 77, 134, 0.11);
+  /* Default Preset: Blossom (Cotton Candy Pastel) — Light (WCAG AA >= 4.5:1) */
+  --accent: #c4306d;
+  --accent-hover: #aa245b;
+  --accent-soft: rgba(196, 48, 109, 0.11);
   --accent-tint: #fff0f6;
   --accent-on: #ffffff;
 
-  --secondary: #4a96f5;
-  --secondary-soft: rgba(74, 150, 245, 0.12);
+  --secondary: #236ec9;
+  --secondary-soft: rgba(35, 110, 201, 0.12);
   --secondary-on: #ffffff;
+
+  accent-color: var(--accent);
 
   /* Ambient Canvas Washes (Light) */
   --wash-1: rgba(255, 178, 212, 0.34);
@@ -28,34 +33,34 @@
   /* Surfaces (Light) */
   --bg: #fff9fb;
   --bg-subtle: #faf2f6;
-  --surface: rgba(255, 255, 255, 0.86);
+  --surface: rgba(255, 255, 255, 0.88);
   --surface-solid: #ffffff;
   --surface-muted: #f8eff4;
   --surface-hover: #ffffff;
 
   /* Borders & Hairlines */
-  --border: rgba(68, 38, 86, 0.09);
-  --border-strong: rgba(68, 38, 86, 0.16);
+  --border: rgba(68, 38, 86, 0.10);
+  --border-strong: rgba(68, 38, 86, 0.18);
   --inner-light: rgba(255, 255, 255, 0.92);
 
-  /* Ink / Text Hierarchy (WCAG AA+) */
+  /* Ink / Text Hierarchy (WCAG 2.1 AA+) */
   --ink: #2a1a36;
   --ink-secondary: #5d4a6c;
-  --ink-muted: #847292;
+  --ink-muted: #695877;
 
-  /* Semantic & Platform Colors */
+  /* Semantic & Platform Colors (WCAG 2.1 AA >= 4.5:1) */
   --discord: #5865f2;
   --discord-hover: #4752c4;
-  --mc: #2f8f54;
-  --mc-soft: rgba(47, 143, 84, 0.12);
-  --kofi: #ff5e5b;
-  --kofi-hover: #e84b48;
-  --success: #228b54;
-  --success-soft: rgba(34, 139, 84, 0.12);
-  --warning: #b97512;
-  --warning-soft: rgba(185, 117, 18, 0.12);
-  --danger: #d63d5b;
-  --danger-soft: rgba(214, 61, 91, 0.12);
+  --mc: #1d7a46;
+  --mc-soft: rgba(29, 122, 70, 0.12);
+  --kofi: #c8373b;
+  --kofi-hover: #ad2b2f;
+  --success: #187343;
+  --success-soft: rgba(24, 115, 67, 0.12);
+  --warning: #8f5505;
+  --warning-soft: rgba(143, 85, 5, 0.12);
+  --danger: #bd2848;
+  --danger-soft: rgba(189, 40, 72, 0.12);
 
   /* Shadows */
   --shadow-xs: 0 1px 2px rgba(42, 26, 54, 0.05);
@@ -76,17 +81,26 @@
   --container-narrow: 860px;
 }
 
+/* Sync CSS color-scheme cascade with <meta name="color-scheme"> override */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
 /* ==========================================================================
    Theme Presets (Light)
    ========================================================================== */
 
 :root[data-preset="sakura"] {
-  --accent: #e45d74;
-  --accent-hover: #cc485f;
-  --accent-soft: rgba(228, 93, 116, 0.11);
+  --accent: #c43952;
+  --accent-hover: #a82c42;
+  --accent-soft: rgba(196, 57, 82, 0.11);
   --accent-tint: #fff1f3;
-  --secondary: #f29463;
-  --secondary-soft: rgba(242, 148, 99, 0.14);
+  --secondary: #a84a1b;
+  --secondary-soft: rgba(168, 74, 27, 0.13);
   --wash-1: rgba(255, 186, 198, 0.36);
   --wash-2: rgba(255, 212, 178, 0.32);
   --wash-3: rgba(255, 224, 210, 0.25);
@@ -96,12 +110,12 @@
 }
 
 :root[data-preset="sky"] {
-  --accent: #3688e8;
-  --accent-hover: #2573cf;
-  --accent-soft: rgba(54, 136, 232, 0.11);
+  --accent: #236ec9;
+  --accent-hover: #1a59a8;
+  --accent-soft: rgba(35, 110, 201, 0.11);
   --accent-tint: #eef6ff;
-  --secondary: #2ea89b;
-  --secondary-soft: rgba(46, 168, 155, 0.13);
+  --secondary: #187a70;
+  --secondary-soft: rgba(24, 122, 112, 0.13);
   --wash-1: rgba(154, 212, 255, 0.34);
   --wash-2: rgba(168, 236, 222, 0.28);
   --wash-3: rgba(255, 196, 222, 0.22);
@@ -111,12 +125,12 @@
 }
 
 :root[data-preset="berry"] {
-  --accent: #cf3f7d;
-  --accent-hover: #b42e69;
-  --accent-soft: rgba(207, 63, 125, 0.11);
+  --accent: #bf2f6f;
+  --accent-hover: #a3235c;
+  --accent-soft: rgba(191, 47, 111, 0.11);
   --accent-tint: #fdf0f6;
-  --secondary: #5c7cfa;
-  --secondary-soft: rgba(92, 124, 250, 0.12);
+  --secondary: #3b5bdb;
+  --secondary-soft: rgba(59, 91, 219, 0.12);
   --wash-1: rgba(255, 168, 208, 0.32);
   --wash-2: rgba(174, 198, 255, 0.30);
   --wash-3: rgba(255, 206, 226, 0.24);
@@ -130,6 +144,8 @@
    ========================================================================== */
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
+
   --accent: #f486ae;
   --accent-hover: #ff9ec1;
   --accent-soft: rgba(244, 134, 174, 0.15);
@@ -146,32 +162,58 @@
 
   --bg: #141318;
   --bg-subtle: #1a1820;
-  --surface: rgba(29, 27, 35, 0.88);
+  --surface: rgba(29, 27, 35, 0.90);
   --surface-solid: #1e1c25;
   --surface-muted: #26232f;
   --surface-hover: #282532;
 
-  --border: rgba(255, 242, 247, 0.09);
-  --border-strong: rgba(255, 242, 247, 0.17);
+  --border: rgba(255, 242, 247, 0.10);
+  --border-strong: rgba(255, 242, 247, 0.18);
   --inner-light: rgba(255, 255, 255, 0.045);
 
   --ink: #f7f3f5;
   --ink-secondary: #c5bac2;
-  --ink-muted: #938790;
+  --ink-muted: #a397a0;
 
-  --mc: #52c27c;
-  --mc-soft: rgba(82, 194, 124, 0.15);
-  --success: #52c27c;
-  --success-soft: rgba(82, 194, 124, 0.15);
+  --mc: #58c982;
+  --mc-soft: rgba(88, 201, 130, 0.16);
+  --kofi: #ce393d;
+  --kofi-hover: #b82f33;
+  --success: #58c982;
+  --success-soft: rgba(88, 201, 130, 0.16);
   --warning: #f0b451;
-  --warning-soft: rgba(240, 180, 81, 0.15);
+  --warning-soft: rgba(240, 180, 81, 0.16);
   --danger: #f5738b;
-  --danger-soft: rgba(245, 115, 139, 0.15);
+  --danger-soft: rgba(245, 115, 139, 0.16);
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.24), 0 10px 24px -8px rgba(0, 0, 0, 0.36);
   --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.28), 0 22px 46px -14px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.35), 0 32px 68px -18px rgba(0, 0, 0, 0.55);
+}
+
+/* CSS-only dark fallback if JS is disabled and user OS prefers dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --accent: #f486ae;
+    --accent-hover: #ff9ec1;
+    --accent-soft: rgba(244, 134, 174, 0.15);
+    --accent-tint: rgba(244, 134, 174, 0.10);
+    --accent-on: #1a1016;
+    --secondary: #7ec4ff;
+    --secondary-soft: rgba(126, 196, 255, 0.15);
+    --bg: #141318;
+    --bg-subtle: #1a1820;
+    --surface: rgba(29, 27, 35, 0.90);
+    --surface-solid: #1e1c25;
+    --surface-muted: #26232f;
+    --border: rgba(255, 242, 247, 0.10);
+    --border-strong: rgba(255, 242, 247, 0.18);
+    --inner-light: rgba(255, 255, 255, 0.045);
+    --ink: #f7f3f5;
+    --ink-secondary: #c5bac2;
+    --ink-muted: #a397a0;
+  }
 }
 
 :root[data-theme="dark"][data-preset="sakura"] {
@@ -199,7 +241,7 @@
 }
 
 /* ==========================================================================
-   Base Reset & Ambient Backdrop
+   Base Reset, Ambient Backdrop & Accessibility Utilities
    ========================================================================== */
 
 *,
@@ -223,7 +265,12 @@ body {
   min-height: 100vh;
   line-height: 1.6;
   overflow-x: hidden;
-  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
 }
 
 /* Soft organic ambient washes (no harsh neon, no grids) */
@@ -252,7 +299,6 @@ body {
   user-select: none;
   opacity: 0.22;
   color: var(--accent);
-  will-change: transform;
 }
 
 .charm-el.alt {
@@ -281,7 +327,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2.5px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -291,13 +337,31 @@ img {
   display: block;
 }
 
+/* Accessible visually-hidden & Skip Link utility (WCAG 2.4.1) */
+.visually-hidden:where(:not(:focus-within, :active)),
 .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-on);
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: var(--shadow-lg);
 }

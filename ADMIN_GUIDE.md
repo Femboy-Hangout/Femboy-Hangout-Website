@@ -57,7 +57,7 @@ Use the top bar tabs to switch what you're editing:
 
 ### Customizing Theme & Media
 - **Theme & Brand tab:** Switch between 4 curated pastel palettes (*Cotton Candy*, *Sakura Peach*, *Cloud Nine*, *Berry Sorbet*), pick custom primary/secondary accent colors, choose default Light/Dark mode, toggle subtle floating pastel charms, or edit brand name, header Discord CTA, footer, and SEO title/description.
-- **Media tab (or any `Upload` button):** Upload PNG, JPG, WebP, GIF, or SVG images (up to 4 MB). They preview immediately and are committed to `assets/uploads/` automatically when you publish.
+- **Media tab (or any `Upload` button):** Upload PNG, JPG, WebP, GIF, or AVIF images (up to 4 MB; SVG uploads are blocked for XSS safety). They preview immediately and are committed to `assets/uploads/` automatically when you publish.
 
 ---
 

@@ -145,3 +145,31 @@
     columns: 1;
   }
 }
+
+@media print {
+  .ambient-bg,
+  .charms-layer,
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .legal-cta-bar {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .legal-container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .card {
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 0 1rem !important;
+  }
+}

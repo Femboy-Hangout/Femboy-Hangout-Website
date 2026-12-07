@@ -46,11 +46,15 @@
      ======================================================================== */
 
   function deepClone(obj) {
-    return JSON.parse(JSON.stringify(obj));
+    return structuredClone(obj);
   }
 
   function snapshotState() {
-    return JSON.stringify({ site: state.site, legal: state.legal });
+    return JSON.stringify({
+      site: state.site,
+      legal: state.legal,
+      selectedSectionId: state.selectedSectionId
+    });
   }
 
   function pushUndo(immediate = true) {
@@ -67,12 +71,24 @@
     updateHistoryButtons();
   }
 
+  function reconcileSelectedSection(restoredSnap) {
+    if (!state.selectedSectionId) return;
+    const sections = state.site?.sections || [];
+    if (!sections.some((s) => s.id === state.selectedSectionId)) {
+      state.selectedSectionId =
+        restoredSnap.selectedSectionId && sections.some((s) => s.id === restoredSnap.selectedSectionId)
+          ? restoredSnap.selectedSectionId
+          : null;
+    }
+  }
+
   function undo() {
     if (!state.undoStack.length) return;
     state.redoStack.push(snapshotState());
     const prev = JSON.parse(state.undoStack.pop());
     state.site = prev.site;
     state.legal = prev.legal;
+    reconcileSelectedSection(prev);
     saveDraft();
     updateHistoryButtons();
     updateDirtyBadge();
@@ -87,6 +103,7 @@
     const next = JSON.parse(state.redoStack.pop());
     state.site = next.site;
     state.legal = next.legal;
+    reconcileSelectedSection(next);
     saveDraft();
     updateHistoryButtons();
     updateDirtyBadge();
@@ -198,20 +215,22 @@
         editClickMode: state.activePage === 'home' ? state.editClickMode : false,
         selectedSectionId: state.selectedSectionId
       },
-      '*'
+      window.location.origin
     );
   }
 
   function scrollPreviewToSection(sectionId) {
     const iframe = document.getElementById('preview-iframe');
     if (!iframe || !iframe.contentWindow) return;
-    iframe.contentWindow.postMessage({ type: 'FH_SELECT_SECTION', sectionId }, '*');
+    iframe.contentWindow.postMessage({ type: 'FH_SELECT_SECTION', sectionId }, window.location.origin);
   }
 
   function switchPage(page) {
     state.activePage = page;
     document.querySelectorAll('[data-page-tab]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.pageTab === page);
+      const active = btn.dataset.pageTab === page;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
     });
 
     const homeTabs = document.getElementById('home-sidebar-tabs');
@@ -496,7 +515,7 @@
     const container = document.getElementById('sidebar-content');
     if (!container || !state.site || !state.legal) return;
     const prevScroll = resetScroll ? 0 : container.scrollTop;
-    container.innerHTML = '';
+    container.replaceChildren();
 
     if (state.activePage !== 'home') {
       renderLegalEditor(container, state.activePage);
@@ -1690,7 +1709,7 @@
     const dz = el('div', { className: 'upload-dropzone' }, [
       el('i', { className: 'fas fa-cloud-arrow-up', style: { fontSize: '1.6rem', color: 'var(--st-accent)', marginBottom: '0.45rem' } }),
       el('div', { style: { fontWeight: 700, fontSize: '0.88rem' }, text: 'Click or drag an image here' }),
-      el('div', { style: { fontSize: '0.76rem', color: 'var(--st-ink-muted)', marginTop: '0.2rem' }, text: 'PNG, JPG, WebP, GIF or SVG (up to 4 MB)' })
+      el('div', { style: { fontSize: '0.76rem', color: 'var(--st-ink-muted)', marginTop: '0.2rem' }, text: 'PNG, JPG, WebP, GIF or AVIF (up to 4 MB)' })
     ]);
 
     dz.addEventListener('click', () => {
@@ -1723,7 +1742,7 @@
     items.forEach((item) => {
       grid.appendChild(
         el('div', { className: 'media-card' }, [
-          el('div', { className: 'media-thumb' }, [el('img', { src: item.src, alt: item.path })]),
+          el('div', { className: 'media-thumb' }, [el('img', { src: item.src, alt: item.path, loading: 'lazy', decoding: 'async' })]),
           el('div', { className: 'media-meta' }, [
             el('div', { className: 'media-name', text: item.path, title: item.path }),
             el('div', { style: { display: 'flex', gap: '0.3rem' } }, [
@@ -1746,6 +1765,7 @@
                     type: 'button',
                     className: 'st-btn st-btn-danger st-btn-sm',
                     title: 'Remove staged upload',
+                    'aria-label': `Remove ${item.path}`,
                     onClick: () => {
                       delete state.stagedMedia[item.path];
                       updateDirtyBadge();
@@ -1763,10 +1783,12 @@
     container.appendChild(grid);
   }
 
+  const ALLOWED_IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/avif']);
+
   function handleImageFile(file) {
     if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      showToast('Please select an image file');
+    if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+      showToast('Please select a PNG, JPG, WebP, GIF, or AVIF image');
       return;
     }
     if (file.size > 4 * 1024 * 1024) {
@@ -1903,17 +1925,25 @@
 
   function openModal(id) {
     const m = document.getElementById(id);
-    if (m) m.classList.add('open');
+    if (!m) return;
+    if (typeof m.showModal === 'function') {
+      if (!m.open) m.showModal();
+    } else {
+      m.setAttribute('open', '');
+    }
   }
 
   function closeAllModals() {
-    document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+    document.querySelectorAll('dialog.studio-dialog[open]').forEach((d) => {
+      if (typeof d.close === 'function') d.close();
+      else d.removeAttribute('open');
+    });
   }
 
   function openAddSectionModal() {
     const grid = document.getElementById('section-picker-grid');
     if (!grid) return;
-    grid.innerHTML = '';
+    grid.replaceChildren();
 
     Schemas.SECTION_CATALOG.forEach((item) => {
       const card = el(
@@ -2004,7 +2034,7 @@
     document.getElementById('gh-branch-input').value = state.gh.branch;
     document.getElementById('gh-token-input').value = state.gh.token;
     document.getElementById('gh-remember-toggle').checked = state.gh.remember;
-    document.getElementById('gh-modal-alert').innerHTML = '';
+    document.getElementById('gh-modal-alert').replaceChildren();
     document.getElementById('gh-disconnect-btn').style.display = state.gh.token ? 'inline-flex' : 'none';
     openModal('modal-github');
   }
@@ -2019,7 +2049,7 @@
 
     saveBtn.disabled = true;
     saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Verifying...';
-    alertBox.innerHTML = '';
+    alertBox.replaceChildren();
 
     try {
       const info = await GitHub.verifyConnection({ repoString, branch, token });
@@ -2049,8 +2079,8 @@
     const alertBox = document.getElementById('publish-modal-alert');
     const confirmBtn = document.getElementById('confirm-publish-btn');
 
-    alertBox.innerHTML = '';
-    listEl.innerHTML = '';
+    alertBox.replaceChildren();
+    listEl.replaceChildren();
 
     if (files.length === 0) {
       listEl.innerHTML = '<li><span>No unsaved changes detected.</span><span style="color:var(--st-ink-muted)">Up to date</span></li>';
@@ -2087,7 +2117,7 @@
 
     confirmBtn.disabled = true;
     confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Publishing...';
-    alertBox.innerHTML = '';
+    alertBox.replaceChildren();
 
     try {
       const result = await GitHub.publishAtomicCommit({
@@ -2258,7 +2288,11 @@
       btn.addEventListener('click', () => {
         state.activeSideTab = btn.dataset.sideTab;
         if (state.activeSideTab !== 'sections') state.selectedSectionId = null;
-        document.querySelectorAll('[data-side-tab]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-side-tab]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
         renderSidebar(true);
       });
     });
@@ -2267,7 +2301,11 @@
     document.querySelectorAll('[data-viewport]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.viewport = btn.dataset.viewport;
-        document.querySelectorAll('[data-viewport]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-viewport]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
         const wrap = document.getElementById('preview-frame-wrap');
         wrap.className = `preview-frame-wrap viewport-${state.viewport}`;
       });
@@ -2277,7 +2315,11 @@
     document.querySelectorAll('[data-preview-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.previewMode = btn.dataset.previewMode;
-        document.querySelectorAll('[data-preview-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-preview-mode]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
         syncPreview();
       });
     });
@@ -2286,12 +2328,16 @@
     document.querySelectorAll('[data-click-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.editClickMode = btn.dataset.clickMode === 'edit';
-        document.querySelectorAll('[data-click-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-click-mode]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
         syncPreview();
       });
     });
 
-    // Bind Undo / Redo + keyboard shortcuts
+    // Bind Undo / Redo + keyboard shortcuts (native <dialog> handles Escape automatically)
     document.getElementById('undo-btn').addEventListener('click', undo);
     document.getElementById('redo-btn').addEventListener('click', redo);
     window.addEventListener('keydown', (e) => {
@@ -2300,8 +2346,6 @@
         e.preventDefault();
         if (e.shiftKey) redo();
         else undo();
-      } else if (e.key === 'Escape') {
-        closeAllModals();
       }
     });
 
@@ -2370,7 +2414,11 @@
     document.querySelectorAll('[data-publish-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.publishMode = btn.dataset.publishMode;
-        document.querySelectorAll('[data-publish-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-publish-mode]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
         const hint = document.getElementById('publish-mode-hint');
         if (hint) {
           hint.innerHTML =
@@ -2383,16 +2431,25 @@
 
     document.getElementById('confirm-publish-btn').addEventListener('click', handleConfirmPublish);
 
-    // Close modal handlers
+    // Close modal buttons & Safari fallback for <dialog closedby="any">
     document.querySelectorAll('[data-close-modal]').forEach((btn) => btn.addEventListener('click', closeAllModals));
-    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
-      backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) closeAllModals();
+    if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dialog); });
+        dialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && outside(e, dialog)) dialog.close();
+        });
       });
-    });
+    }
 
-    // Listen to preview iframe messages
+    // Listen to preview iframe messages (strict same-origin verification)
     window.addEventListener('message', (event) => {
+      if (event.origin !== window.location.origin) return;
       const msg = event.data;
       if (!msg || typeof msg !== 'object') return;
       if (msg.type === 'FH_PREVIEW_READY') {
@@ -2400,7 +2457,11 @@
       } else if (msg.type === 'FH_SECTION_CLICKED' && msg.sectionId && state.activePage === 'home') {
         state.activeSideTab = 'sections';
         state.selectedSectionId = msg.sectionId;
-        document.querySelectorAll('[data-side-tab]').forEach((b) => b.classList.toggle('active', b.dataset.sideTab === 'sections'));
+        document.querySelectorAll('[data-side-tab]').forEach((b) => {
+          const active = b.dataset.sideTab === 'sections';
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
         renderSidebar(true);
       } else if (msg.type === 'FH_NAVIGATE_PAGE' && msg.page) {
         switchPage(msg.page);

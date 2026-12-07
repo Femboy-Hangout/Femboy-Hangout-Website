@@ -129,9 +129,9 @@
     const logoSrc = resolveAsset(brand.logo || 'icon.png');
 
     header.innerHTML = `
-      <nav class="nav-bar" aria-label="Main navigation">
+      <nav class="nav-bar" aria-label="Primary">
         <a href="#home" class="nav-brand">
-          ${logoSrc ? `<img src="${escapeHtml(logoSrc)}" alt="" class="nav-logo" width="34" height="34">` : ''}
+          ${logoSrc ? `<img src="${escapeHtml(logoSrc)}" alt="" class="nav-logo" width="34" height="34" decoding="async">` : ''}
           <span>${escapeHtml(brand.name || 'Femboy Hangout')}</span>
         </a>
         <ul class="nav-links">
@@ -260,7 +260,7 @@
                 imgSrc
                   ? `<div class="hero-visual">
                       <div class="hero-avatar-frame">
-                        <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(sec.headline || 'Femboy Hangout')}">
+                        <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(sec.headline || 'Femboy Hangout')}" width="260" height="260" fetchpriority="high" decoding="async">
                       </div>
                     </div>`
                   : ''
@@ -289,8 +289,7 @@
 
     const filtered = items
       .filter((it) => currentFilter === 'all' || (it.kind || 'announcement') === currentFilter)
-      .slice()
-      .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+      .toSorted((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
 
     const kindLabel = { announcement: 'Announcement', event: 'Event', update: 'Update' };
 
@@ -305,11 +304,11 @@
             ${
               kinds.length > 1
                 ? `<div class="filter-tabs" role="tablist" aria-label="Filter announcements">
-                    <button type="button" class="filter-tab ${currentFilter === 'all' ? 'active' : ''}" data-ann-filter="all">All</button>
+                    <button type="button" role="tab" aria-selected="${currentFilter === 'all'}" class="filter-tab ${currentFilter === 'all' ? 'active' : ''}" data-ann-filter="all">All</button>
                     ${kinds
                       .map(
                         (k) =>
-                          `<button type="button" class="filter-tab ${currentFilter === k ? 'active' : ''}" data-ann-filter="${escapeHtml(k)}">${escapeHtml(kindLabel[k] || k)}s</button>`
+                          `<button type="button" role="tab" aria-selected="${currentFilter === k}" class="filter-tab ${currentFilter === k ? 'active' : ''}" data-ann-filter="${escapeHtml(k)}">${escapeHtml(kindLabel[k] || k)}s</button>`
                       )
                       .join('')}
                   </div>`
@@ -372,7 +371,7 @@
 
                 return `
                   <article class="card card-interactive game-card">
-                    ${banner ? `<div class="game-banner"><img src="${escapeHtml(banner)}" alt="${escapeHtml(game.name)} banner"></div>` : ''}
+                    ${banner ? `<div class="game-banner"><img src="${escapeHtml(banner)}" alt="${escapeHtml(game.name)} banner" loading="lazy" decoding="async"></div>` : ''}
                     <div class="game-header">
                       <div class="game-title-wrap">
                         <div class="game-platform-icon ${escapeHtml(game.platform || 'custom')}">
@@ -571,7 +570,7 @@
                       const disabled = item.status === 'sold-out';
                       return `
                       <article class="card card-interactive merch-card">
-                        ${img ? `<div class="merch-thumb"><img src="${escapeHtml(img)}" alt="${escapeHtml(item.name)}"></div>` : ''}
+                        ${img ? `<div class="merch-thumb"><img src="${escapeHtml(img)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async"></div>` : ''}
                         <div class="merch-header">
                           <div>
                             ${statusBadge(item.status)}
@@ -614,11 +613,11 @@
             ${
               groups.length > 1
                 ? `<div class="filter-tabs" role="tablist" aria-label="Filter staff by group">
-                    <button type="button" class="filter-tab ${activeGroup === 'all' ? 'active' : ''}" data-staff-filter="all">All</button>
+                    <button type="button" role="tab" aria-selected="${activeGroup === 'all'}" class="filter-tab ${activeGroup === 'all' ? 'active' : ''}" data-staff-filter="all">All</button>
                     ${groups
                       .map(
                         (g) =>
-                          `<button type="button" class="filter-tab ${activeGroup === g ? 'active' : ''}" data-staff-filter="${escapeHtml(g)}">${escapeHtml(g)}</button>`
+                          `<button type="button" role="tab" aria-selected="${activeGroup === g}" class="filter-tab ${activeGroup === g ? 'active' : ''}" data-staff-filter="${escapeHtml(g)}">${escapeHtml(g)}</button>`
                       )
                       .join('')}
                   </div>`
@@ -632,7 +631,7 @@
                 return `
                   <article class="card card-interactive staff-card">
                     <div class="staff-avatar-wrap">
-                      ${avatar ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(m.name)}">` : `<span>${escapeHtml(getInitials(m.name))}</span>`}
+                      ${avatar ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(m.name)}" width="68" height="68" loading="lazy" decoding="async">` : `<span>${escapeHtml(getInitials(m.name))}</span>`}
                     </div>
                     <div class="staff-body">
                       <div class="staff-name-row">
@@ -898,7 +897,7 @@
           const sectionId = secEl.dataset.sectionId;
           state.selectedSectionId = sectionId;
           syncPreviewSelection();
-          window.parent.postMessage({ type: 'FH_SECTION_CLICKED', sectionId }, '*');
+          window.parent.postMessage({ type: 'FH_SECTION_CLICKED', sectionId }, window.location.origin);
         });
       });
 
@@ -918,7 +917,7 @@
           }
           const pageMap = { 'index.html': 'home', 'rules.html': 'rules', 'tos.html': 'tos', 'privacy.html': 'privacy' };
           if (pageMap[clean]) {
-            window.parent.postMessage({ type: 'FH_NAVIGATE_PAGE', page: pageMap[clean] }, '*');
+            window.parent.postMessage({ type: 'FH_NAVIGATE_PAGE', page: pageMap[clean] }, window.location.origin);
           }
         });
       });
@@ -940,6 +939,7 @@
   async function init() {
     if (isPreview) {
       window.addEventListener('message', (event) => {
+        if (event.origin !== window.location.origin) return;
         const msg = event.data;
         if (!msg || typeof msg !== 'object') return;
         if (msg.type === 'FH_PREVIEW_UPDATE' && msg.site) {
@@ -956,11 +956,11 @@
           }
         }
       });
-      window.parent.postMessage({ type: 'FH_PREVIEW_READY', page: 'home' }, '*');
+      window.parent.postMessage({ type: 'FH_PREVIEW_READY', page: 'home' }, window.location.origin);
     }
 
     try {
-      const res = await fetch('data/site.json', { cache: 'no-store' });
+      const res = await fetch('data/site.json');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const site = await res.json();
       if (!state.site) renderSite(site);

@@ -38,7 +38,7 @@
     ];
 
     header.innerHTML = `
-      <nav class="nav-bar" aria-label="Document navigation">
+      <nav class="nav-bar" aria-label="Document">
         <a href="index.html" class="nav-brand">
           ${logo ? `<img src="${escapeHtml(logo)}" alt="" class="nav-logo" width="34" height="34">` : ''}
           <span>${escapeHtml(brandName)}</span>
@@ -47,7 +47,7 @@
           ${links
             .map(
               (l) =>
-                `<li><a href="${escapeHtml(l.href)}" class="${l.slug === state.docSlug ? 'active' : ''}">${escapeHtml(l.label)}</a></li>`
+                `<li><a href="${escapeHtml(l.href)}"${l.slug === state.docSlug ? ' class="active" aria-current="page"' : ''}>${escapeHtml(l.label)}</a></li>`
             )
             .join('')}
         </ul>
@@ -56,14 +56,14 @@
             <i class="fas fa-moon" aria-hidden="true"></i>
           </button>
           <a href="index.html" class="btn btn-soft btn-sm nav-discord-btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back Home</a>
-          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
             <i class="fas fa-bars" aria-hidden="true"></i>
           </button>
         </div>
       </nav>
       <div class="mobile-drawer" id="mobile-drawer">
         <ul>
-          ${links.map((l) => `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a></li>`).join('')}
+          ${links.map((l) => `<li><a href="${escapeHtml(l.href)}"${l.slug === state.docSlug ? ' aria-current="page"' : ''}>${escapeHtml(l.label)}</a></li>`).join('')}
         </ul>
       </div>
     `;
@@ -195,7 +195,7 @@
           }
           const pageMap = { 'index.html': 'home', 'rules.html': 'rules', 'tos.html': 'tos', 'privacy.html': 'privacy' };
           if (pageMap[clean]) {
-            window.parent.postMessage({ type: 'FH_NAVIGATE_PAGE', page: pageMap[clean] }, '*');
+            window.parent.postMessage({ type: 'FH_NAVIGATE_PAGE', page: pageMap[clean] }, window.location.origin);
           }
         });
       });
@@ -205,6 +205,7 @@
   async function init() {
     if (isPreview) {
       window.addEventListener('message', (event) => {
+        if (event.origin !== window.location.origin) return;
         const msg = event.data;
         if (!msg || typeof msg !== 'object') return;
         if (msg.type === 'FH_PREVIEW_UPDATE') {
@@ -212,13 +213,13 @@
           renderDocument(msg.site || state.site, msg.legal || state.legal, { forceMode: msg.previewMode });
         }
       });
-      window.parent.postMessage({ type: 'FH_PREVIEW_READY', page: state.docSlug }, '*');
+      window.parent.postMessage({ type: 'FH_PREVIEW_READY', page: state.docSlug }, window.location.origin);
     }
 
     try {
       const [siteRes, legalRes] = await Promise.all([
-        fetch('data/site.json', { cache: 'no-store' }),
-        fetch('data/legal.json', { cache: 'no-store' })
+        fetch('data/site.json'),
+        fetch('data/legal.json')
       ]);
       const site = siteRes.ok ? await siteRes.json() : {};
       const legal = legalRes.ok ? await legalRes.json() : { documents: {} };

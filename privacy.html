@@ -1,44 +1,59 @@
 <!DOCTYPE html>
-<html lang="en" data-preset="blossom" data-theme="light">
+<html lang="en" data-preset="blossom">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var m = localStorage.getItem('fh_color_mode');
+      if (m === 'dark' || m === 'light') {
+        document.querySelector('meta[name="color-scheme"]').content = m;
+        document.documentElement.dataset.theme = m;
+      }
+    } catch (e) {}
+  </script>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#fff9fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141318" media="(prefers-color-scheme: dark)">
   <title>Privacy Policy | FemboyMC</title>
   <meta name="description" content="Privacy Policy for the FemboyMC Minecraft server network, run by Femboy Hangout.">
+  <meta property="og:title" content="Privacy Policy | FemboyMC">
+  <meta property="og:description" content="Privacy Policy for the FemboyMC Minecraft server network, run by Femboy Hangout.">
+  <meta property="og:image" content="icon.png">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="icon.png">
 
+  <link rel="preload" href="data/legal.json" as="fetch" crossorigin="anonymous">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/legal.css">
-
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('fh_color_mode');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.dataset.theme = saved;
-        }
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body data-doc="privacy">
+  <a href="#legal-main" class="skip-link visually-hidden">Skip to main content</a>
   <div class="ambient-bg" aria-hidden="true"></div>
   <div class="charms-layer" id="charms-layer" aria-hidden="true"></div>
 
   <div class="page-shell">
     <header class="site-header" id="site-header"></header>
-    <main class="legal-container" id="legal-main"></main>
+    <main class="legal-container" id="legal-main" tabindex="-1">
+      <noscript>
+        <div class="card">
+          <h1>Privacy Policy</h1>
+          <p>Please enable JavaScript to view the FemboyMC Privacy Policy, or <a href="index.html">return home</a>.</p>
+        </div>
+      </noscript>
+    </main>
     <footer class="site-footer" id="site-footer"></footer>
   </div>
 
-  <script src="js/markdown.js"></script>
-  <script src="js/theme.js"></script>
-  <script src="js/legal-renderer.js"></script>
+  <script defer src="js/markdown.js"></script>
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/legal-renderer.js"></script>
 </body>
 </html>
