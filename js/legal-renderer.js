@@ -164,11 +164,18 @@
 
     const footer = document.getElementById('site-footer');
     if (footer) {
+      const supportEmail = String(state.site?.footer?.supportEmail || '').trim();
+      const supportHref = supportEmail ? sanitizeUrl(`mailto:${supportEmail}`) : '';
       footer.innerHTML = `
         <div class="footer-inner">
           <div>
             <div class="footer-brand-note">${escapeHtml(doc.brand || 'Femboy Hangout')}</div>
             <p class="footer-sub">${escapeHtml(state.site?.footer?.subtext || 'Part of the Femboy Hangout community.')}</p>
+            ${
+              supportEmail && supportHref !== '#'
+                ? `<p class="footer-support"><i class="fas fa-envelope" aria-hidden="true"></i> <span>Support:</span> <a href="${escapeHtml(supportHref)}">${escapeHtml(supportEmail)}</a></p>`
+                : ''
+            }
           </div>
           <div class="footer-links">
             <a href="index.html">Home</a>
@@ -185,7 +192,7 @@
       if (prevScroll > 0) window.scrollTo(0, prevScroll);
       document.querySelectorAll('a[href]').forEach((a) => {
         const href = (a.getAttribute('href') || '').trim();
-        if (!href || href.startsWith('#') || isExternal(href)) return;
+        if (!href || href.startsWith('#') || /^mailto:/i.test(href) || isExternal(href)) return;
         a.addEventListener('click', (e) => {
           e.preventDefault();
           const clean = href.split('#')[0].replace(/^\.\//, '');

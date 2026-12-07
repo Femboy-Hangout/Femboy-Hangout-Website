@@ -1447,6 +1447,34 @@ main {
   margin-top: 0.2rem;
 }
 
+.footer-support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin-top: 0.35rem;
+}
+
+.footer-support i {
+  color: var(--accent);
+  font-size: 0.82rem;
+}
+
+.footer-support a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--accent-soft);
+}
+
+.footer-support a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: currentColor;
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;

@@ -197,12 +197,19 @@
     if (!footer) return;
     const f = site.footer || {};
     const links = f.links || [];
+    const supportEmail = String(f.supportEmail || '').trim();
+    const supportHref = supportEmail ? sanitizeUrl(`mailto:${supportEmail}`) : '';
 
     footer.innerHTML = `
       <div class="footer-inner">
         <div>
           <div class="footer-brand-note">${escapeHtml(f.message || 'Enjoy yourselves and have fun :)')}</div>
           ${f.subtext ? `<p class="footer-sub">${escapeHtml(f.subtext)}</p>` : ''}
+          ${
+            supportEmail && supportHref !== '#'
+              ? `<p class="footer-support"><i class="fas fa-envelope" aria-hidden="true"></i> <span>Support:</span> <a href="${escapeHtml(supportHref)}">${escapeHtml(supportEmail)}</a></p>`
+              : ''
+          }
         </div>
         <div class="footer-links">
           ${links.map((l) => `<a ${linkAttrs(l.href)}>${escapeHtml(l.label)}</a>`).join('')}
@@ -903,7 +910,7 @@
 
       document.querySelectorAll('a[href]').forEach((a) => {
         const href = (a.getAttribute('href') || '').trim();
-        if (!href || href.startsWith('#') || isExternal(href)) return;
+        if (!href || href.startsWith('#') || /^mailto:/i.test(href) || isExternal(href)) return;
         a.addEventListener('click', (e) => {
           if (state.editClickMode) {
             e.preventDefault();

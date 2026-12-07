@@ -1681,6 +1681,12 @@
           el('div', { className: 'field-card-title', text: 'Footer & SEO' }),
           textField({ label: 'Footer Message', value: site.footer.message, onChange: (v) => (site.footer.message = v) }),
           textField({ label: 'Footer Subtext', value: site.footer.subtext, onChange: (v) => (site.footer.subtext = v) }),
+          textField({
+            label: 'Support Email',
+            value: site.footer.supportEmail,
+            placeholder: 'support@femboyhangout.org',
+            onChange: (v) => (site.footer.supportEmail = v.trim())
+          }),
           toggleField({
             label: 'Show subtle "Staff Editor" link in footer',
             checked: site.footer.showAdminLink !== false,

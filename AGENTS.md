@@ -55,6 +55,7 @@ This file documents the architecture, invariants, design rules, and workflows fo
   - Ko-fi: `https://ko-fi.com/femboyhangout`
   - Roblox Group: `https://www.roblox.com/share/g/365832251`
   - Minecraft Server: `FemboyMC.net` (Bedrock port `19132`)
+  - Support Email: `guusje@femboyhangout.org`
 - **Legal text policy:** Never silently alter Terms of Service or Privacy Policy clauses in `data/legal.json` without explicit maintainer approval.
 - **Canonical domain:** Do not invent a custom domain in `robots.txt` or `sitemap.xml` unless confirmed by maintainers; once a custom domain is confirmed, add `sitemap.xml` and reference it in `robots.txt`.
 
